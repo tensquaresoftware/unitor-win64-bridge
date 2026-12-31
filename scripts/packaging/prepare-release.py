@@ -26,7 +26,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PACKAGING_DIR = Path(__file__).resolve().parent
 TEMPLATE_DIR = PACKAGING_DIR / "templates"
 RELEASES_ROOT = PROJECT_ROOT / "_local" / "releases"
-GITHUB_REPO = "tensquaresoftware/unitor-win64-driver"
+GITHUB_REPO = "tensquaresoftware/unitor-win64-bridge"
 CHECKSUM_FILE = "SHA256SUMS.txt"
 NOTES_FILE = "RELEASE_NOTES.md"
 

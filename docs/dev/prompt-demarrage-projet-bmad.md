@@ -80,7 +80,7 @@ Mon environnement : MacBook Pro M5 (macOS Tahoe) comme machine principale de dé
 
 **Nom retenu au démarrage : `unitor-win64-driver`** (convention kebab-case).
 
-> **Nom actuel (2026-12-31) :** produit public **Unitor Win64 Bridge** ; slug de dépôt prévu **unitor-win64-bridge**. GitHub reste `unitor-win64-driver` jusqu’au renommage du dépôt.
+> **Nom actuel (2026-12-31) :** produit public **Unitor Win64 Bridge** ; dépôt GitHub **unitor-win64-bridge**.
 
 Justification d’origine :
 
