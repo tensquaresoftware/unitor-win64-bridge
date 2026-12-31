@@ -6,6 +6,7 @@ The format is based on Keep a Changelog.
 
 ## Unreleased
 
+- Add a Typst compile chain for the four user manuals (Windows 11 WMS and Windows 10 virtualMIDI, English and French). Markdown guides stay in place until the PDFs are reviewed. The manuals keep H1 sections in the page flow and describe screenshots to add later. Hardware coverage is MT4 now; AMT8 is planned soon; Unitor8 remains possible later.
 - Point Setup, release, and clone URLs at the renamed GitHub repository `tensquaresoftware/unitor-win64-bridge`. The LocalAppData identity folder stays `unitor-win64-driver` so existing unit ordinals are preserved. No version bump.
 - Rename the public product to **Unitor Win64 Bridge** and the companion to **Unitor Win64 Companion**. Setup assets, manuals, and the CMake project now use `unitor-win64-bridge`. The LocalAppData identity folder stays `unitor-win64-driver` so existing unit ordinals are preserved. No version bump.
 - Keep the Windows MIDI Services Bridge build working on Visual Studio 2026 by silencing MSVC STL1011 for the SDK experimental coroutine headers. No version bump.
