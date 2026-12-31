@@ -25,7 +25,7 @@ Course correction detail: [`_bmad-output/planning-artifacts/sprint-change-propos
 | Area | Today |
 | --- | --- |
 | **MT4 Bridge** | Ports, SysEx, Auto-Start, hot-plug, multi-client — WMS (Win11) + virtualMIDI (Win10/lab) via `MidiBackend` |
-| **Docs** | Path-specific manuals EN + FR under [`docs/user/`](docs/user/README.md) (Win11 WMS vs Win10 virtualMIDI router) |
+| **Docs** | Path-specific PDF manuals EN + FR under [`docs/user/`](docs/user/README.md) (Win11 WMS vs Win10 virtualMIDI router) |
 | **Public Installer packaging** | Dual Setups (`…-win11-wms-…` / `…-win10-virtualmidi-…`); clean-PC WinUSB via Setup-alone still often fails without a trusted catalog |
 | **Public GitHub Releases** | Automated dual-flavor staging (`scripts/packaging/prepare-release.py` + `.github/workflows/release.yml`); publish still Ask First for local tag push |
 | **Code signing** | **No certificate purchase** — unsigned builds + SmartScreen docs (OQ-3) |
@@ -35,7 +35,7 @@ Course correction detail: [`_bmad-output/planning-artifacts/sprint-change-propos
 
 | Who you are | Where to go |
 | --- | --- |
-| MT4 owner / musician | [`docs/user/README.md`](docs/user/README.md) → Win11 [EN](docs/user/unitor-win64-bridge-win11-wms-user-guide.md)/[FR](docs/user/unitor-win64-bridge-win11-wms-guide-utilisateur.md) or Win10 [EN](docs/user/unitor-win64-bridge-win10-virtualmidi-user-guide.md)/[FR](docs/user/unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md) |
+| MT4 owner / musician | [`docs/user/README.md`](docs/user/README.md) → Win11 [EN](docs/user/PDF/Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf)/[FR](docs/user/PDF/Unitor-Win64-Bridge-Win11-WMS-Guide-Utilisateur.pdf) or Win10 [EN](docs/user/PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf)/[FR](docs/user/PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-Guide-Utilisateur.pdf) |
 | Contributor / builder | [`contributing.md`](contributing.md) + [`docs/dev/contributor-dual-machine-loop.md`](docs/dev/contributor-dual-machine-loop.md) |
 | Releaser | [`docs/dev/release-guide.md`](docs/dev/release-guide.md) |
 | License / backends | [License](#license) + [`docs/dev/license-and-backends.md`](docs/dev/license-and-backends.md) |
@@ -44,7 +44,7 @@ Course correction detail: [`_bmad-output/planning-artifacts/sprint-change-propos
 
 ## Why this exists
 
-Many musicians still own Emagic **Unitor8**, **AMT8**, or **MT4** interfaces and have been stuck for years after moving to 64-bit Windows. Related discussions:
+Many musicians still own Emagic **MT4**, **AMT8**, or **Unitor8 mk2** interfaces and have been stuck for years after moving to 64-bit Windows. The original Unitor8 has no USB. Related discussions:
 
 - [Mod Wiggler — Emagic Unitor / AMT / MT4 drivers](https://www.modwiggler.com/forum/viewtopic.php?t=142226)
 - [Gearspace — Emagic AMT8 drivers](https://gearspace.com/board/music-computers/141084-emagic-amt-8-drivers-2.html)
@@ -56,7 +56,7 @@ Many musicians still own Emagic **Unitor8**, **AMT8**, or **MT4** interfaces and
 | --- | --- | --- | --- | --- |
 | **MT4** | `086A` | `0003` | 2 IN / 4 OUT | **Current target** (hardware available) |
 | AMT8 | `086A` | `0002` | 8 IN / 8 OUT (expected) | Later / needs test hardware |
-| Unitor8 | `086A` | `0001` | 8 IN / 8 OUT (expected) | Later / needs test hardware |
+| Unitor8 mk2 | `086A` | `0001` | 8 IN / 8 OUT (expected) | Later / needs test hardware. The original Unitor8 has no USB. |
 
 USB composite identity for the MT4: `VID_086A&PID_0003`. Bus-powered (no external PSU).
 
@@ -93,20 +93,20 @@ A KMDF / PortCls stack needs the WDK, Microsoft attestation signing for Secure B
 
 - MT4 only (`PID 0003`)
 - Basic MIDI I/O as stable `MT4` port names (see user guide)
-- Architecture ready for additional `DeviceProfile` entries (AMT8 / Unitor8 later)
+- Architecture ready for additional `DeviceProfile` entries (AMT8 / Unitor8 mk2 later)
 - Epic 5 MIDI Path measurements on the interim stack (method + tables; Studio-Done Gate **(a)** lab anchors confirmed)
 
 **Out / later**
 
-- Patch mode, LTC/VITC, Fast Mode / AMT features from the Unitor8/AMT8 manuals
+- Patch mode, LTC/VITC, Fast Mode / AMT features from the Unitor8 mk2 / AMT8 manuals
 - Cascaded / stacked multi-interface setups
-- Guaranteed AMT8 / Unitor8 without real hardware
+- Guaranteed AMT8 / Unitor8 mk2 without real hardware. The original Unitor8 has no USB.
 - Paid code signing
 - Marketing this as a polished commercial installer product
 
-Capabilities overview: [Win11 what works](docs/user/unitor-win64-bridge-win11-wms-user-guide.md#know-what-works-and-what-does-not) · [Win10 what works](docs/user/unitor-win64-bridge-win10-virtualmidi-user-guide.md#know-what-works-and-what-does-not) (start at [`docs/user/README.md`](docs/user/README.md)).
+Capabilities overview: [Win11 what works](docs/user/PDF/Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf) · [Win10 what works](docs/user/PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf) (start at [`docs/user/README.md`](docs/user/README.md)).
 
-User-facing Unitor8 / AMT8 manual (functional reference):  
+User-facing Unitor8 mk2 / AMT8 manual (functional reference):  
 https://www.deepsonic.ch/deep/docs_manuals/emagic_unitor8_mkII_amt8_manual.pdf
 
 ## Protocol & reverse-engineering notes
@@ -125,7 +125,7 @@ Cable masks observed in the Linux quirk table:
 | --- | --- | --- | --- |
 | MT4 | `0x8003` | `0x800f` | `2` |
 | AMT8 | `0x80ff` | `0x80ff` | `2` |
-| Unitor8 | `0x80ff` | `0x80ff` | `2` |
+| Unitor8 mk2 | `0x80ff` | `0x80ff` | `2` |
 
 If original Emagic protocol documents cannot be recovered from community archives, validation may also rely on USB captures (e.g. Wireshark + USBPcap).
 
@@ -196,7 +196,7 @@ Deep page: [`docs/dev/license-and-backends.md`](docs/dev/license-and-backends.md
 
 ## Contributing
 
-See [`contributing.md`](contributing.md) and the [Windows work machine](docs/dev/contributor-dual-machine-loop.md). Issues and commit messages are in English. Hardware test reports (especially AMT8 / Unitor8) are welcome. Expect honest issues about install friction — that is preferred over marketing claims.
+See [`contributing.md`](contributing.md) and the [Windows work machine](docs/dev/contributor-dual-machine-loop.md). Issues and commit messages are in English. Hardware test reports (especially AMT8 / Unitor8 mk2) are welcome. Expect honest issues about install friction — that is preferred over marketing claims.
 
 ## Acknowledgments
 

@@ -17,8 +17,9 @@ This source-available project (Ten Square Software) is a community #strong[hobby
 
 - The #strong[MT4] works now: it is the model that has been tested and documented.
 - #strong[AMT8] support is planned soon.
-- #strong[Unitor8] and #strong[Unitor8 mk2] remain possible later.
-- This release does #strong[not] yet present AMT8 or Unitor8 as supported.
+- The original #strong[Unitor8] has no USB, so this Bridge cannot use it.
+- #strong[Unitor8 mk2] remains possible later: it is the USB model.
+- This release does #strong[not] yet present AMT8 or Unitor8 mk2 as supported.
 
 == Two editions of the Bridge
 <two-editions-of-the-bridge>
@@ -297,7 +298,7 @@ A Windows reboot is #strong[not] required for ordinary unplug/replug.
     [Same WinUSB / automatic start / MIDI / SysEx flow once prerequisites are met], [Present Windows 10 as the simplest edition],
     [Second MT4 naming], [Installer-alone WinUSB on every clean PC],
     [Optional technical checks (PowerShell, services)], [Authenticode certificate / silent SmartScreen],
-    [Unplug/replug without a required reboot], [Patch mode, cascade, AMT8 or Unitor8 presented as supported today, kernel driver],
+    [Unplug/replug without a required reboot], [Patch mode, cascade, AMT8 or Unitor8 mk2 presented as supported today, kernel driver],
   ),
   kind: table,
 )

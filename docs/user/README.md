@@ -6,10 +6,10 @@ This hobby / source-available project (Ten Square Software) ships **two editions
 
 | Your PC | Edition | Effort | Guide |
 |---|---|---|---|
-| **Windows 11** | **Windows MIDI Services** — no virtualMIDI install | Relatively simple | [English](unitor-win64-bridge-win11-wms-user-guide.md) · [Français](unitor-win64-bridge-win11-wms-guide-utilisateur.md) |
-| **Windows 10** | **virtualMIDI** — you install Tobias Erichsen’s driver yourself | More technical | [English](unitor-win64-bridge-win10-virtualmidi-user-guide.md) · [Français](unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md) |
+| **Windows 11** | **Windows MIDI Services** — no virtualMIDI install | Relatively simple | [English](PDF/Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf) · [Français](PDF/Unitor-Win64-Bridge-Win11-WMS-Guide-Utilisateur.pdf) |
+| **Windows 10** | **virtualMIDI** — you install Tobias Erichsen’s driver yourself | More technical | [English](PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf) · [Français](PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-Guide-Utilisateur.pdf) |
 
-**v1** guarantees the **MT4** only (tested and documented). Later support for **AMT8** / **Unitor8** / **Unitor8 mk2** may come in a **v2**, depending on community interest — not promised today.
+**v1** guarantees the **MT4** only (tested and documented). **AMT8** is planned soon. The original **Unitor8** has no USB, so this Bridge cannot use it. **Unitor8 mk2** is the USB model and may follow later — not promised today.
 
 **One installer at a time:** installing the Windows 11 edition **replaces** the Windows 10 edition on the same PC (and the other way around). They share the same Windows product identity — not a side-by-side dual install.
 

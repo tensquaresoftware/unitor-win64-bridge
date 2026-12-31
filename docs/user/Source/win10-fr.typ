@@ -17,8 +17,9 @@ Ce projet source-available (Ten Square Software) est un effort #strong[hobby] co
 
 - La #strong[MT4] fonctionne maintenant : c’est le modèle testé et documenté.
 - La prise en charge de l’#strong[AMT8] est prévue bientôt.
-- #strong[Unitor8] et #strong[Unitor8 mk2] restent possibles plus tard.
-- Cette version ne présente #strong[pas] encore l’AMT8 ni l’Unitor8 comme pris en charge.
+- L’#strong[Unitor8] d’origine n’a pas d’USB : ce Bridge ne peut pas l’utiliser.
+- L’#strong[Unitor8 mk2] reste possible plus tard : c’est le modèle USB.
+- Cette version ne présente #strong[pas] encore l’AMT8 ni l’Unitor8 mk2 comme pris en charge.
 
 == Deux éditions du Bridge
 <deux-editions-du-bridge>
@@ -297,7 +298,7 @@ Un redémarrage Windows n’est #strong[pas] le correctif d’un simple débranc
     [Même enchaînement WinUSB / démarrage automatique / MIDI / SysEx une fois les prérequis OK], [Présenter Windows 10 comme l’édition la plus simple],
     [Nommage pour une deuxième MT4], [WinUSB « installateur seul » sur tout PC neuf],
     [Dépannage technique optionnel (PowerShell, services)], [Certificat Authenticode / SmartScreen silencieux],
-    [Débranchement / rebranchement sans reboot obligatoire], [Patch mode, cascade, AMT8 ou Unitor8 présentés comme pris en charge dès aujourd’hui, pilote noyau],
+    [Débranchement / rebranchement sans reboot obligatoire], [Patch mode, cascade, AMT8 ou Unitor8 mk2 présentés comme pris en charge dès aujourd’hui, pilote noyau],
   ),
   kind: table,
 )

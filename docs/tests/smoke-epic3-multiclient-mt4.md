@@ -38,7 +38,7 @@ Il est calqué sur les guides Epic 1–2 : français, résultat **au fil de l’
 | Sujet | Story |
 |---|---|
 | Noms / persistance pour deux MT4 | **3.4** — [`smoke-epic3-dual-mt4-mt4.md`](smoke-epic3-dual-mt4-mt4.md) |
-| Chapitre multi-client poli dans `docs/user/` | **4.2** / **6.2** — [Win11 — several applications](../user/unitor-win64-bridge-win11-wms-user-guide.md#use-several-applications-at-once) · [Win10](../user/unitor-win64-bridge-win10-virtualmidi-user-guide.md#use-several-applications-at-once) ; smoke [`smoke-epic4-user-docs-mt4.md`](smoke-epic4-user-docs-mt4.md) |
+| Chapitre multi-client poli dans `docs/user/` | **4.2** / **6.2** — [Win11 PDF](../user/PDF/Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf) · [Win10 PDF](../user/PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf) ; smoke [`smoke-epic4-user-docs-mt4.md`](smoke-epic4-user-docs-mt4.md) |
 | Installateur public / redistribuable virtualMIDI | **4.1** / OQ-1 |
 | Mesures de latence MIDI | Epic **5** |
 | Boucle de recréation hot-plug | **3.2** (ne pas rouvrir) |

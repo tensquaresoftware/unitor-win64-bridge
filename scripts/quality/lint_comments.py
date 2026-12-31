@@ -171,14 +171,14 @@ def collect_all_files(root: Path) -> list[str]:
 
 def git_diff_blob(root: Path, args: list[str]) -> str | None:
     try:
-        return subprocess.check_output(
+        raw = subprocess.check_output(
             ["git", "diff", "-U0", *args],
             cwd=root,
-            text=True,
             stderr=subprocess.DEVNULL,
         )
     except (subprocess.CalledProcessError, FileNotFoundError):
         return None
+    return raw.decode("utf-8", errors="replace")
 
 
 def collect_diff_blobs(root: Path, base: str, head: str) -> list[str]:

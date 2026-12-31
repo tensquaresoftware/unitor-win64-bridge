@@ -1,0 +1,4 @@
+# Typst manuals and bundled fonts are binary. Git must not text-diff them.
+*.pdf binary
+*.ttf binary
+*.otf binary

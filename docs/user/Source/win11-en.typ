@@ -17,8 +17,9 @@ This source-available project (Ten Square Software) is a community #strong[hobby
 
 - The #strong[MT4] works now: it is the model that has been tested and documented.
 - #strong[AMT8] support is planned soon.
-- #strong[Unitor8] and #strong[Unitor8 mk2] remain possible later.
-- This release does #strong[not] yet present AMT8 or Unitor8 as supported.
+- The original #strong[Unitor8] has no USB, so this Bridge cannot use it.
+- #strong[Unitor8 mk2] remains possible later: it is the USB model.
+- This release does #strong[not] yet present AMT8 or Unitor8 mk2 as supported.
 
 == Two editions of the Bridge
 <two-editions-of-the-bridge>
@@ -123,7 +124,7 @@ The same Start menu folder includes #strong[Unitor Win64 Companion]. After sign-
 
 To #strong[turn off] automatic start: open the Bridge folder in the Start menu and choose #strong[Unregister Auto-Start]. That does #strong[not] stop Companion #strong[Start with Windows].
 
-Uninstalling removes automatic start #strong[only] for the Windows user who runs the uninstall. On another account, sign in and choose #strong[Unregister Auto-Start] (or run `Bridge.exe --unregister-auto-start`). For Companion, uncheck #strong[Start with Windows] #strong[before] uninstall, or later under Settings → Apps → Startup.
+Uninstalling removes automatic start #strong[only] for the Windows user who runs the uninstall. On another account, sign in and choose #strong[Unregister Auto-Start] (or run `Bridge.exe --unregister-auto-start`). For Companion, uncheck #strong[Start with Windows] #strong[before] uninstall. After uninstall, that other account can still try to launch a removed Companion at sign-in — turn off #strong[Unitor Win64 Companion] under Settings → Apps → Startup.
 
 WinUSB association may leave #strong[Driver Store] leftovers after uninstall. That is a Windows residual, not a Bridge “ghost” MIDI port.
 
@@ -321,7 +322,7 @@ A Windows reboot is #strong[not] the unplug/replug fix.
     [2 inputs / 4 outputs as `MT4 In` / `MT4 Out`], [A paid Authenticode certificate / silent SmartScreen],
     [Notes, controllers, clock / transport, MTC, SysEx], [Promise Windows 10 on this edition],
     [Automatic start without daily Administrator], [Patch mode, LTC/VITC, Fast Mode / AMT, cascaded Emagic topologies],
-    [Unplug/replug with rescan], [AMT8 or Unitor8 presented as supported today],
+    [Unplug/replug with rescan], [AMT8 or Unitor8 mk2 presented as supported today],
     [Second MT4 naming], [A custom kernel MIDI driver],
   ),
   kind: table,

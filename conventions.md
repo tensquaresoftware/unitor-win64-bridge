@@ -2,7 +2,7 @@
 
 **Author:** Guillaume DUPONT  
 **Organization:** Ten Square Software  
-**Context:** Windows 64-bit usermode MIDI USB bridge for Emagic Unitor-family interfaces (MT4 / AMT8 / Unitor8) — Cursor + BMad Method  
+**Context:** Windows 64-bit usermode MIDI USB bridge for Emagic Unitor-family USB interfaces (MT4 / AMT8 / Unitor8 mk2) — Cursor + BMad Method  
 **Revision date:** 2026-12-21
 
 ---
@@ -43,7 +43,7 @@ This file defines my personal instructions for the AI coding agent. It guides co
 
 Do **not** force-translate hardware, protocol, or product terms in French chat:
 
-- **MT4**, **AMT8**, **Unitor8**, **WinUSB**, **virtualMIDI**, **Windows MIDI Services**, **Zadig**, **DAW**, **MIDI**
+- **MT4**, **AMT8**, **Unitor8 mk2**, **WinUSB**, **virtualMIDI**, **Windows MIDI Services**, **Zadig**, **DAW**, **MIDI**
 - Project/repo name: **unitor-win64-bridge**
 
 Vendor spelling (Tobias Erichsen): the product name is **virtualMIDI** (not `VirtualMIDI`). Keep technical identifiers unchanged: `teVirtualMIDI.dll`, C++ symbols such as `VirtualMidiBackend`.
@@ -348,7 +348,7 @@ Separate declaration and definition except templates, explicit `inline`, and tri
 
 Until BMad architecture locks the stack:
 
-- Prefer a **declarative `DeviceProfile` per USB PID** and a single Emagic cable-mapping implementation over per-model code forks (MT4 first; AMT8 / Unitor8 later as validation)
+- Prefer a **declarative `DeviceProfile` per USB PID** and a single Emagic cable-mapping implementation over per-model code forks (MT4 first; AMT8 / Unitor8 mk2 later as validation). The original Unitor8 has no USB.
 - Keep **protocol logic** independent of WinUSB / virtual-MIDI backends so either virtualMIDI SDK or Windows MIDI Services can be swapped behind an interface
 - Usermode WinUSB only for V1 — no custom kernel driver unless a later decision overturns this brief
 

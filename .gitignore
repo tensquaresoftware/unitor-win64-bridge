@@ -37,9 +37,6 @@ _bmad/custom/*.user.toml
 # Local scratch (not product docs)
 _local/
 
-# Typst PDF output until Git tracking of the published manuals is decided.
-docs/user/PDF/*.pdf
-
 # IDE / tooling
 .idea/
 *.code-workspace

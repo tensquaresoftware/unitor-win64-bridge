@@ -1,6 +1,6 @@
 # Unitor Win64 Bridge — User manuals (Typst)
 
-The four Markdown guides in this folder remain the public musician path until the PDF editions are reviewed. This page describes the Typst compile chain.
+The four PDF guides under `PDF/` are the public musician path. Start at [`README.md`](README.md). This page describes the Typst compile chain.
 
 ## Layout
 
@@ -17,7 +17,7 @@ The four Markdown guides in this folder remain the public musician path until th
 | `Source/win10-en.typ` | English Windows 10 body |
 | `Fonts/` | Embedded OFL fonts (Lato, PT Sans, PT Sans Narrow, Source Code Pro, Orbitron) |
 | `Screenshots/` | Manual screenshots (added when captures are available) |
-| `PDF/` | Compiled manuals (local output until Git tracking is decided) |
+| `PDF/` | Compiled manuals, versioned with the repository |
 | `compile-*.sh` / `compile-all.sh` | Typst → PDF on Unix-like shells |
 | `compile-manuals.ps1` | Same compile on Windows |
 
@@ -45,6 +45,8 @@ Outputs:
 - `PDF/Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf`
 - `PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-Guide-Utilisateur.pdf`
 - `PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf`
+
+After a Typst source change, recompile and keep the four PDFs in Git.
 
 ## Notes
 

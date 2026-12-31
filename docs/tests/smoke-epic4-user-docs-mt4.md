@@ -9,7 +9,7 @@ updated: 2026-12-21
 
 # Smoke guide — Epic 4.2 user docs (MT4 on Windows)
 
-Operator guide for **Story 4.2** (updated for Story **6.2** dual manuals): prove a new MT4 owner can complete first MIDI (**UJ-1**) and first SysEx (**UJ-2**) using **only** the shipped path guide from [`docs/user/README.md`](../user/README.md) — Win10 → [`unitor-win64-bridge-win10-virtualmidi-user-guide.md`](../user/unitor-win64-bridge-win10-virtualmidi-user-guide.md); Win11 → [`unitor-win64-bridge-win11-wms-user-guide.md`](../user/unitor-win64-bridge-win11-wms-user-guide.md) — plus **named** external prerequisites (virtualMIDI via loopMIDI/rtpMIDI **on the Win10 path only**; your usual DAW for notes; Matrix-Control or another SysEx-capable editor).
+Operator guide for **Story 4.2** (updated for Story **6.2** dual manuals): prove a new MT4 owner can complete first MIDI (**UJ-1**) and first SysEx (**UJ-2**) using **only** the shipped path guide from [`docs/user/README.md`](../user/README.md) — Win10 → [`Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf`](../user/PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf); Win11 → [`Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf`](../user/PDF/Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf) — plus **named** external prerequisites (virtualMIDI via loopMIDI/rtpMIDI **on the Win10 path only**; your usual DAW for notes; Matrix-Control or another SysEx-capable editor).
 
 **Honesty bar:** a blank cell is **not** Pass. Win10 x64 is **mandatory** to close the Win10 virtualMIDI claim; Win11 x64 when available for the WMS path. Physical MT4 is required for MIDI / SysEx rows. Do **not** claim SM-5 closed until this matrix Passes **and** Story **4.1** / **6.2** installer path is credible. Do **not** claim FR-14 under this story ID. Authenticode / SmartScreen honesty is Story **4.4** — [`smoke-epic4-authenticode-smartscreen-mt4.md`](smoke-epic4-authenticode-smartscreen-mt4.md).
 
@@ -76,8 +76,8 @@ Verifier instructions come from the OS path guide chosen via [`docs/user/README.
 ## Shipped user guides
 
 Landing / OS router: [`docs/user/README.md`](../user/README.md).  
-Win11 WMS: [EN](../user/unitor-win64-bridge-win11-wms-user-guide.md) · [FR](../user/unitor-win64-bridge-win11-wms-guide-utilisateur.md).  
-Win10 virtualMIDI: [EN](../user/unitor-win64-bridge-win10-virtualmidi-user-guide.md) · [FR](../user/unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md).
+Win11 WMS: [EN](../user/PDF/Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf) · [FR](../user/PDF/Unitor-Win64-Bridge-Win11-WMS-Guide-Utilisateur.pdf).  
+Win10 virtualMIDI: [EN](../user/PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf) · [FR](../user/PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-Guide-Utilisateur.pdf).
 
 ## Out of scope for this smoke
 
