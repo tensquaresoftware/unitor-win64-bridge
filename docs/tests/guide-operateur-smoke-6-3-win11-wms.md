@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Guide opérateur — Smoke 6.3 Win11 WMS (Validation Matrix)
 author: Guillaume DUPONT
 created: 2026-08-21

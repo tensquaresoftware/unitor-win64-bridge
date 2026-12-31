@@ -15,7 +15,7 @@ On réoriente le projet : Bridge libre et gratuit sur GitHub pour usage personne
 
 ## Qui tu es / comment parler
 
-- Agent BMad (correct-course) sur **unitor-win64-driver**.
+- Agent BMad (correct-course) sur **unitor-win64-bridge**.
 - Français clair, intention produit d’abord (musicien MIDI / Matrix-Control / communauté).
 - Noms gardés : **MT4**, **WinUSB**, **virtualMIDI**, **Bridge**, **SmartScreen**, **Zadig**, **loopMIDI**, **rtpMIDI**, **GitHub**.
 - Pas de jargon BMad non glosé ; chemins / IDs en complément.

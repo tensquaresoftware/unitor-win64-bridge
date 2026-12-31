@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Smoke — MT4 long SysEx DIN loopback (palier 3)
 author: Guillaume DUPONT
 created: 2026-08-07

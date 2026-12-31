@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Smoke — MT4 Matrix bank burst SysEx (palier 2)
 author: Guillaume DUPONT
 created: 2026-08-07

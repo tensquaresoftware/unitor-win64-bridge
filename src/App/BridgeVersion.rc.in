@@ -14,12 +14,12 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "CompanyName", "Ten Square Software\0"
-            VALUE "FileDescription", "Unitor MT4 Bridge\0"
+            VALUE "FileDescription", "Unitor Win64 Bridge\0"
             VALUE "FileVersion", "@PROJECT_VERSION@\0"
             VALUE "InternalName", "Bridge\0"
             VALUE "LegalCopyright", "Copyright (C) Ten Square Software\0"
             VALUE "OriginalFilename", "Bridge.exe\0"
-            VALUE "ProductName", "Unitor MT4 Bridge\0"
+            VALUE "ProductName", "Unitor Win64 Bridge\0"
             VALUE "ProductVersion", "@PROJECT_VERSION@\0"
         END
     END

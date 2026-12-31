@@ -1,4 +1,4 @@
-# unitor-win64-driver quality gate — mechanical thresholds (see conventions.md §3).
+# unitor-win64-bridge quality gate — mechanical thresholds (see conventions.md §3).
 # Primary day-to-day gate: scripts/quality/lint-touched.py (git diff).
 # This file aligns clang-tidy / IDE analysis with the same numbers.
 #

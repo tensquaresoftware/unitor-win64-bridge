@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Studio-Done Gate decision record (timing anchors)
 author: Guillaume DUPONT
 created: 2026-08-11

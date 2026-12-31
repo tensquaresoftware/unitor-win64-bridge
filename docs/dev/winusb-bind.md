@@ -1,6 +1,6 @@
 ﻿# WinUSB bind path for Emagic MT4 (086A:0003)
 
-**Community readers:** start with [`docs/user/README.md`](../user/README.md), then the path guide ([Win11 Installation](../user/unitor-mt4-bridge-win11-wms-user-guide.md#install-the-bridge) / [WinUSB failed](../user/unitor-mt4-bridge-win11-wms-user-guide.md#associate-the-mt4-with-winusb) · [Win10 Installation](../user/unitor-mt4-bridge-win10-virtualmidi-user-guide.md#install-the-bridge) / [WinUSB failed](../user/unitor-mt4-bridge-win10-virtualmidi-user-guide.md#associate-the-mt4-with-winusb)). This page is the **contributor / detailed bind** reference.
+**Community readers:** start with [`docs/user/README.md`](../user/README.md), then the path guide ([Win11 Installation](../user/unitor-win64-bridge-win11-wms-user-guide.md#install-the-bridge) / [WinUSB failed](../user/unitor-win64-bridge-win11-wms-user-guide.md#associate-the-mt4-with-winusb) · [Win10 Installation](../user/unitor-win64-bridge-win10-virtualmidi-user-guide.md#install-the-bridge) / [WinUSB failed](../user/unitor-win64-bridge-win10-virtualmidi-user-guide.md#associate-the-mt4-with-winusb)). This page is the **contributor / detailed bind** reference.
 
 **Hobby posture (2026-08-10):** no paid INF catalog. On a clean PC, Setup-alone association often fails (`0xE000022F`). The supported **hobby install** USB path is **guided WinUSB** — typically **Zadig** for musicians, or the INF / Device Manager steps below for contributors.
 
@@ -133,12 +133,12 @@ Zadig fallback refuses to open when **more than one** USB device matches the MT4
 
 Two separate trust domains — do not conflate them:
 
-1. **Authenticode** on `Bridge.exe` / dual flavored Setups (`unitor-mt4-bridge-*-win11-wms-setup.exe`, `unitor-mt4-bridge-*-win10-virtualmidi-setup.exe`) (SmartScreen / publisher trust)
+1. **Authenticode** on `Bridge.exe` / dual flavored Setups (`unitor-win64-bridge-*-win11-wms-setup.exe`, `unitor-win64-bridge-*-win10-virtualmidi-setup.exe`) (SmartScreen / publisher trust)
 2. **WinUSB INF catalog** (`.cat`) for clean-machine Driver Store association (`CatalogFile=mt4-winusb.cat`)
 
 **Lab only:** [`installer/sign-lab-package.ps1`](../../installer/sign-lab-package.ps1) builds a self-signed catalog and stages LocalMachine Root / TrustedPublisher. That is **not** public Authenticode.
 
-**Public / hobby policy:** no code-signing certificate in this project line. Unsigned Setup + SmartScreen docs; clean-PC WinUSB via **guided** association (Zadig / INF browse). Full runbook: [`authenticode-and-smartscreen.md`](authenticode-and-smartscreen.md). Musician-facing steps: [Win11](../user/unitor-mt4-bridge-win11-wms-user-guide.md#pass-the-windows-smartscreen-warning) · [Win10](../user/unitor-mt4-bridge-win10-virtualmidi-user-guide.md#pass-the-windows-smartscreen-warning).
+**Public / hobby policy:** no code-signing certificate in this project line. Unsigned Setup + SmartScreen docs; clean-PC WinUSB via **guided** association (Zadig / INF browse). Full runbook: [`authenticode-and-smartscreen.md`](authenticode-and-smartscreen.md). Musician-facing steps: [Win11](../user/unitor-win64-bridge-win11-wms-user-guide.md#pass-the-windows-smartscreen-warning) · [Win10](../user/unitor-win64-bridge-win10-virtualmidi-user-guide.md#pass-the-windows-smartscreen-warning).
 
 ## Daily use after bind (Auto-Start)
 

@@ -1,9 +1,9 @@
 ---
-description: Environnement unitor-win64-driver, Git, BMad, fichiers de référence
+description: Environnement unitor-win64-bridge, Git, BMad, fichiers de référence
 alwaysApply: true
 ---
 
-# unitor-win64-driver — Contexte projet
+# unitor-win64-bridge — Contexte projet
 
 Source complète : `conventions.md`. Brief produit : `docs/dev/prompt-demarrage-projet-bmad.md`.
 

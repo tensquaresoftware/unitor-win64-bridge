@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-# Unitor MT4 Companion — Win32 status + recovery UI (Epic 8.1).
+# Unitor Win64 Companion — Win32 status + recovery UI (Epic 8.1).
 # Ships beside Bridge.exe; never folded into the Bridge target.
 
 set(UNITOR_COMPANION_GEN "${CMAKE_CURRENT_BINARY_DIR}/generated")

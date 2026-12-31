@@ -1,4 +1,4 @@
-# AGENTS.md — unitor-win64-driver
+# AGENTS.md — unitor-win64-bridge
 
 Réponds à Guillaume en français. Code, identifiants, chemins, commandes : anglais tels quels.
 
@@ -13,7 +13,7 @@ Lire `.cursor/rules/`.
 Produit, déjà là :
 
 - `communication-fr.md`
-- `unitor-win64-driver-project.mdc`
+- `unitor-win64-bridge-project.mdc`
 - `cpp-standards.mdc`
 - `clean-code.mdc`
 - BMad déjà installé : `bmad-agent-chat-titles.mdc`, `bmad-clarity-bar.mdc`, `bmad-story-context-amorce.mdc`

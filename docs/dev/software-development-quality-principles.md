@@ -2,7 +2,7 @@
 
 Complete reference of acronyms and principles, organised by family.
 
-> **unitor-win64-driver usage:** full human reference. Condensed agent rules in `conventions.md` §6.10 and `.cursor/rules/`. Path: `docs/dev/software-development-quality-principles.md`.
+> **unitor-win64-bridge usage:** full human reference. Condensed agent rules in `conventions.md` §6.10 and `.cursor/rules/`. Path: `docs/dev/software-development-quality-principles.md`.
 
 ---
 

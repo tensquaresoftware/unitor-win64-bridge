@@ -21,7 +21,7 @@ TEST_CASE("Tray command quotes the companion path and uses --tray", "[companion]
     std::wstring command;
     std::string error;
     const std::wstring exe =
-        L"C:\\Program Files\\Ten Square Software\\Unitor MT4 Bridge\\Mt4Companion.exe";
+        L"C:\\Program Files\\Ten Square Software\\Unitor Win64 Bridge\\Mt4Companion.exe";
     REQUIRE(buildCompanionTrayCommand(exe, command, error));
     REQUIRE(command == L"\"" + exe + L"\" --tray");
     REQUIRE(command.find(L"--auto-session") == std::wstring::npos);

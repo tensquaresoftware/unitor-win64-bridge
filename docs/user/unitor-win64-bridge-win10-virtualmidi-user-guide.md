@@ -1,7 +1,7 @@
 ﻿---
 organization: Ten Square Software
-project: unitor-win64-driver
-title: Unitor MT4 Bridge — Windows 10 user guide
+project: unitor-win64-bridge
+title: Unitor Win64 Bridge — Windows 10 user guide
 author: Guillaume DUPONT
 created: 2026-08-21
 updated: 2026-12-21
@@ -9,9 +9,9 @@ version: "1.1"
 product_version: "0.1.0"
 ---
 
-# Unitor MT4 Bridge — Windows 10
+# Unitor Win64 Bridge — Windows 10
 
-**Unitor MT4 Bridge** lets you use an **Emagic MT4** MIDI interface on **Windows 64-bit**. After Apple acquired Emagic in July 2002, no official driver remained for modern 64-bit Windows (Windows 10/11). The last Windows driver Emagic shipped only supported **32-bit** systems (Windows 98 / 2000 / XP).
+**Unitor Win64 Bridge** lets you use an **Emagic MT4** MIDI interface on **Windows 64-bit**. After Apple acquired Emagic in July 2002, no official driver remained for modern 64-bit Windows (Windows 10/11). The last Windows driver Emagic shipped only supported **32-bit** systems (Windows 98 / 2000 / XP).
 
 This source-available project (Ten Square Software) is a community **hobby** effort: public sources on GitHub, **no** paid code-signing certificate, and **no** promise that installation alone always succeeds on every brand-new PC.
 
@@ -31,7 +31,7 @@ This Windows 10 guide is for people who stay on Windows 10 (or who deliberately 
 
 virtualMIDI is **never** redistributed with the Bridge (rights & licence). You download and install it yourself from Tobias Erichsen’s website (see below).
 
-Want to install and use the Bridge on Windows 11? Open the [Windows 11 guide](unitor-mt4-bridge-win11-wms-user-guide.md). French: [`unitor-mt4-bridge-win10-virtualmidi-guide-utilisateur.md`](unitor-mt4-bridge-win10-virtualmidi-guide-utilisateur.md). Choice page: [`README.md`](README.md).
+Want to install and use the Bridge on Windows 11? Open the [Windows 11 guide](unitor-win64-bridge-win11-wms-user-guide.md). French: [`unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md`](unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md). Choice page: [`README.md`](README.md).
 
 ## Contents
 
@@ -78,11 +78,11 @@ Without the DLL, the Bridge installer **fails clearly**. If your DAW then shows 
 
 # Install the Bridge
 
-Download name looks like: `unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe` (from this project’s GitHub **Releases**).
+Download name looks like: `unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe` (from this project’s GitHub **Releases**).
 
 1. Plug in the **MT4** before or while running the installer — the wizard does **not** pause to ask you to plug it in.
 2. Run the installer you downloaded.
-3. Accept the usual folder under Program Files (`Ten Square Software\Unitor MT4 Bridge`).
+3. Accept the usual folder under Program Files (`Ten Square Software\Unitor Win64 Bridge`).
 4. Allow Administrator **once**.
 5. Wait for success — or incomplete if a check failed.
 
@@ -111,9 +111,9 @@ Do **not** turn SmartScreen off globally or run copies from untrusted mirrors. O
 
 # Use automatic start
 
-After installation, **Unitor MT4 Bridge** starts on its own when you sign in to Windows. It is **not** a Windows service running in the background for every account: it is a program tied to **your user session**.
+After installation, **Unitor Win64 Bridge** starts on its own when you sign in to Windows. It is **not** a Windows service running in the background for every account: it is a program tied to **your user session**.
 
-Once you are signed in (or after you plug in the MT4), Windows should show ports **`MT4 In 1`**, **`MT4 In 2`**, **`MT4 Out 1`** … **`MT4 Out 4`**. You can also start **Unitor MT4 Bridge** by hand from the Start menu.
+Once you are signed in (or after you plug in the MT4), Windows should show ports **`MT4 In 1`**, **`MT4 In 2`**, **`MT4 Out 1`** … **`MT4 Out 4`**. You can also start **Unitor Win64 Bridge** by hand from the Start menu.
 
 To **turn off** automatic start: open the Bridge folder in the Start menu and choose **Unregister Auto-Start**. Uninstalling also removes automatic start, but only for the Windows user who runs the uninstall. On another Windows account that still had Auto-Start, sign in as that user and choose **Unregister Auto-Start** (or run `Bridge.exe --unregister-auto-start`) before you expect logon to stay quiet.
 
@@ -139,7 +139,7 @@ If the orange **USB** light stays off while the cable is plugged in, check power
 | Inputs | `MT4 In 1`, `MT4 In 2` |
 | Outputs | `MT4 Out 1` … `MT4 Out 4` |
 
-1. Confirm [Install the Bridge](#install-the-bridge) and [Use automatic start](#use-automatic-start) (or launch **Unitor MT4 Bridge** once).
+1. Confirm [Install the Bridge](#install-the-bridge) and [Use automatic start](#use-automatic-start) (or launch **Unitor Win64 Bridge** once).
 2. Plug in the MT4.
 3. Open **your usual DAW**.
 4. Enable at least **`MT4 In 1`** and **`MT4 Out 1`**.
@@ -213,7 +213,7 @@ When the installer could not associate the MT4 with WinUSB (common on a brand-ne
 ### Afterwards
 
 1. Re-run the Bridge installer if it rolled back.
-2. Launch **Unitor MT4 Bridge**.
+2. Launch **Unitor Win64 Bridge**.
 3. Confirm your DAW lists `MT4 In` / `MT4 Out` ports, and that `teVirtualMIDI.dll` is still present.
 
 If several lines show `086A` / `0003`, stop: associate only one interface (the one with interface number `02` / **MI_02** if visible).
@@ -258,7 +258,7 @@ See [license-and-backends.md](../dev/license-and-backends.md).
 | Term | Full name | Plain meaning |
 |---|---|---|
 | **MT4** | Emagic MT4 | Four-port MIDI interface this v1 Bridge targets |
-| **Bridge** | Unitor MT4 Bridge | The Windows program that connects the MT4 to your DAW |
+| **Bridge** | Unitor Win64 Bridge | The Windows program that connects the MT4 to your DAW |
 | **DAW** | Digital Audio Workstation | Your usual music software (Ableton Live, Cubase, Reaper, Bitwig, …) |
 | **virtualMIDI** | Tobias Erichsen MIDI driver | Creates virtual ports for the DAW — **you** install it; this project never ships it |
 | **teVirtualMIDI.dll** | virtualMIDI system library | File under `System32` that proves the driver is installed |

@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Smoke Epic 4.1 — Public Installer (AD-12 UX bar)
 author: Guillaume DUPONT
 created: 2026-08-10
@@ -20,7 +20,7 @@ Operator guide for **Story 4.1** (updated for Story **6.2** dual flavors): Publi
 | Field | Value |
 |---|---|
 | Machine | Clean Win10 x64 (restore point taken before smoke) |
-| Artifact | Dual flavored Setups under `dist/` — e.g. `unitor-mt4-bridge-0.1.0-win10-virtualmidi-setup.exe` / `unitor-mt4-bridge-0.1.0-win11-wms-setup.exe` (lab session 2026-08-10 used older names under `builds/installer/`; packaging now ships kebab names in `dist/`) |
+| Artifact | Dual flavored Setups under `dist/` — e.g. `unitor-win64-bridge-0.1.0-win10-virtualmidi-setup.exe` / `unitor-win64-bridge-0.1.0-win11-wms-setup.exe` (lab session 2026-08-10 used older names under `builds/installer/`; packaging now ships kebab names in `dist/`) |
 | Operator | Guillaume |
 | Sequence | virtualMIDI-absent block → loopMIDI install → Setup with MT4 → WinUSB fail → reboot + retry (same Fail) → lab stopped; restore point recommended |
 | WinUSB | `pnputil` exit `-536870353` (`0xE000022F` — third-party INF lacks digital signature information) |
@@ -38,7 +38,7 @@ The packaging path should stay short and clear. On clean PCs without a paid cata
 |---|---|
 | Technology | **Inno Setup 6** (pin: **6.7.3**; build with `ISCC.exe`) |
 | Rationale | Fast progress + clear success UI, straightforward custom `pnputil` / prerequisite checks, single community EXE; avoids centering on MSIX while INF / Driver Store association is required; WiX remains viable if an MSI-first ARP story is needed later — **not** reopened as a product decision here |
-| Output | Dual: `dist/unitor-mt4-bridge-{version}-win11-wms-setup.exe` and `dist/unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe` (via `scripts/packaging/build-public-installer.ps1 -Flavor both`) |
+| Output | Dual: `dist/unitor-win64-bridge-{version}-win11-wms-setup.exe` and `dist/unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe` (via `scripts/packaging/build-public-installer.ps1 -Flavor both`) |
 | Sources | `installer/public-installer.iss` + helpers under `installer/` |
 
 ## Contract (AD-12 checklist)
@@ -117,7 +117,7 @@ Do **not** embed virtualMIDI MSI/DLL. Win10 community path = **user self-install
 #   -AppVersion 0.2.0   # override only; default resolves from CMake project(VERSION) / bridge-version.txt
 # Auto-detect prefers Release over Debug; invalid -BridgeDir fails closed (no silent fallback).
 # AppVersion defaults from the same SSOT as Bridge --version (not a hard-coded second number).
-# Outputs land in dist/ as unitor-mt4-bridge-{ver}-{flavor}-setup.exe
+# Outputs land in dist/ as unitor-win64-bridge-{ver}-{flavor}-setup.exe
 
 # Offline contract check (no Inno / no hardware):
 python scripts\packaging\verify-installer-contract.py
@@ -126,7 +126,7 @@ python scripts\packaging\verify-installer-contract.py
 Install path (stable absolute):
 
 ```text
-C:\Program Files\Ten Square Software\Unitor MT4 Bridge\Bridge.exe
+C:\Program Files\Ten Square Software\Unitor Win64 Bridge\Bridge.exe
 ```
 
 Auto-Start registration (must be interactive user, not elevated admin profile; flavor bakes the backend):
@@ -143,7 +143,7 @@ Auto-Start registration (must be interactive user, not elevated admin profile; f
 | Order | `--unregister-auto-start` (interactive user) → remove Bridge files → leave Driver Store residual as OS retains (honest: residual INF entries may remain until admin `pnputil /delete-driver`) |
 | Unit identity | **Preserve** `%LOCALAPPDATA%\unitor-win64-driver\` by default (dual-MT4 ordinal `K` must not reshuffle casually). No “remove user data” checkbox in V1 — data is left in place |
 | Upgrade | Same Inno `AppId` replaces in place; post-install re-registers Auto-Start once (Scheduler **or** Run, not both — Story 3.1). Must not leave two Bridge Auto-Start backends active |
-| ARP | Add/Remove Programs entry: **Unitor MT4 Bridge** / **Ten Square Software** |
+| ARP | Add/Remove Programs entry: **Unitor Win64 Bridge** / **Ten Square Software** |
 
 ## Lab mitigation (unsigned INF)
 

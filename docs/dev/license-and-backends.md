@@ -1,6 +1,6 @@
 ﻿---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: License and MIDI backends — three-way honesty
 author: Guillaume DUPONT
 created: 2026-08-10
@@ -19,7 +19,7 @@ This page is the deep companion to the root [`README.md`](../../README.md) **Lic
 
 | Layer | What it is | What it is not |
 |---|---|---|
-| **PolyForm Noncommercial 1.0.0 (this repository)** | Unitor MT4 Bridge sources, installer scripts, and project docs listed under [`LICENSE`](../../LICENSE) — Required Notice: Copyright 2026 **Ten Square Software**. Source-available, not OSI open source. Official Bridge and Setup binaries may be used under the additional end-user grant | A license for Tobias Erichsen’s virtualMIDI SDK or driver |
+| **PolyForm Noncommercial 1.0.0 (this repository)** | Unitor Win64 Bridge sources, installer scripts, and project docs listed under [`LICENSE`](../../LICENSE) — Required Notice: Copyright 2026 **Ten Square Software**. Source-available, not OSI open source. Official Bridge and Setup binaries may be used under the additional end-user grant | A license for Tobias Erichsen’s virtualMIDI SDK or driver |
 | **virtualMIDI (proprietary, separate)** | Community **Win10** path when the user **self-installs** the driver ([teVirtualMIDI / virtualMIDI](https://www.tobias-erichsen.de/software/virtualmidi/virtualmidi-sdk.html)); also **lab / personal** on Win10/Win11. Any install that provides `teVirtualMIDI.dll` qualifies — **loopMIDI** / **rtpMIDI** are the usual examples | Covered by this repository license; freeware SDK; cleared for this project to **redistribute** Bridge/Setup binaries that embed the SDK/DLL/MSI |
 | **Windows MIDI Services (community Win11)** | Shipping **Win11** `MidiBackend` behind the same abstraction — comfort path for public ready-to-run binaries without a virtualMIDI prerequisite | Available as the community comfort backend on Windows 10; a reason to embed virtualMIDI |
 
@@ -40,7 +40,7 @@ https://www.tobias-erichsen.de/software/virtualmidi/virtualmidi-sdk.html
 
 ### Windows MIDI Services
 
-Microsoft’s Windows MIDI Services path is the **Win11 community comfort** backend. Fail closed when the transport is unavailable — never present empty port lists as success. Musician docs: [`docs/user/unitor-mt4-bridge-win11-wms-user-guide.md`](../user/unitor-mt4-bridge-win11-wms-user-guide.md).
+Microsoft’s Windows MIDI Services path is the **Win11 community comfort** backend. Fail closed when the transport is unavailable — never present empty port lists as success. Musician docs: [`docs/user/unitor-win64-bridge-win11-wms-user-guide.md`](../user/unitor-win64-bridge-win11-wms-user-guide.md).
 
 ## Integration proof (not a fork base)
 

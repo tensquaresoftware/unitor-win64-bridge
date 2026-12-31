@@ -128,7 +128,7 @@ bool resolveSiblingBridgePath(std::wstring& pathOut, std::string& errorOut)
     joinDirectoryFile(directory, kCompanionBridgeExeName, pathOut);
     if (GetFileAttributesW(pathOut.c_str()) == INVALID_FILE_ATTRIBUTES)
     {
-        errorOut = "Bridge.exe was not found next to Unitor MT4 Companion";
+        errorOut = "Bridge.exe was not found next to Unitor Win64 Companion";
         return false;
     }
     return true;

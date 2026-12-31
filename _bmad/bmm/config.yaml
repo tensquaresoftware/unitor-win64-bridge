@@ -9,7 +9,7 @@ project_knowledge: "{project-root}/docs"
 user_skill_level: intermediate
 
 # Core Configuration Values
-project_name: unitor-win64-driver
+project_name: unitor-win64-bridge
 document_output_language: English
 output_folder: _bmad-output
 user_name: Guillaume

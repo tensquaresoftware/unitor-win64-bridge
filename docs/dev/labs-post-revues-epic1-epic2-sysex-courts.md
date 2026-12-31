@@ -2,7 +2,7 @@
 
 Copier-coller tel quel dans un **nouveau chat Cursor** (contexte frais).  
 Skill conseillé : **bmad-quick-dev**.  
-Projet : racine du dépôt `unitor-win64-driver`
+Projet : racine du dépôt `unitor-win64-bridge`
 
 ---
 
@@ -14,7 +14,7 @@ On vient de corriger des courses Bridge sur les dumps SysEx Matrix courts (rafal
 
 ## Qui tu es / comment parler
 
-- Agent BMad sur **unitor-win64-driver** (Windows 10/11, Bridge WinUSB + virtualMIDI).
+- Agent BMad sur **unitor-win64-bridge** (Windows 10/11, Bridge WinUSB + virtualMIDI).
 - Français clair, intention produit d’abord.
 - Noms gardés : **MT4**, **Matrix**, **Matrix-Control**, **WinUSB**, **virtualMIDI**, **SysEx**, **Bridge**.
 - Pas de commit sans demande explicite.

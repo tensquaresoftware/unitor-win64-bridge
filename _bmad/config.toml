@@ -11,7 +11,7 @@
 # ─────────────────────────────────────────────────────────────────
 
 [core]
-project_name = "unitor-win64-driver"
+project_name = "unitor-win64-bridge"
 document_output_language = "English"
 output_folder = "_bmad-output"
 

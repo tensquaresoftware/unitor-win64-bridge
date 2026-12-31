@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Quality gate for unitor-win64-driver — anti-drift on the ticket diff.
+Quality gate for unitor-win64-bridge — anti-drift on the ticket diff.
 
 Usage:
   python scripts/quality/lint-touched.py
@@ -624,7 +624,7 @@ def print_report(findings: list[Finding], *, report_worst: int) -> None:
 
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="unitor-win64-driver C++ + scripts quality gate"
+        description="unitor-win64-bridge C++ + scripts quality gate"
     )
     parser.add_argument("--base", default="origin/main")
     parser.add_argument(

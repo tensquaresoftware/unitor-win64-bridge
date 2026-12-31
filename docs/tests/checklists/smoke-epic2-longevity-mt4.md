@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Smoke Epic 2 — MT4 (session longevity / ~4 h soak)
 author: Guillaume DUPONT
 created: 2026-08-05
@@ -30,7 +30,7 @@ Mark each validation line **Pass** or **Fail**. Leave blank when not yet run —
 
 **Nuance:** Story **2.3** already shipped bounded buffering (AD-18 / NFR-R3). This story binds the **time horizon** and **sample evidence**. It does **not** invent Studio-Done latency/jitter numbers (Epic **5** / OQ-2).
 
-**SSOT citations:** PRD NFR-R1 / SM-3 / §10; architecture AD-18; epics Story 2.5; `_bmad-output/specs/spec-unitor-win64-driver/validation-matrix.md` (“Stability sample: ~4h…”).
+**SSOT citations:** PRD NFR-R1 / SM-3 / §10; architecture AD-18; epics Story 2.5; `_bmad-output/specs/spec-unitor-win64-bridge/validation-matrix.md` (“Stability sample: ~4h…”).
 
 ## Bounded resources already in tree (do not redesign blindly)
 

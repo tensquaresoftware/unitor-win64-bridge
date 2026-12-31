@@ -78,9 +78,11 @@ Mon environnement : MacBook Pro M5 (macOS Tahoe) comme machine principale de dé
 
 ## Nom du projet / repo
 
-**Nom retenu : `unitor-win64-driver`** (convention kebab-case).
+**Nom retenu au démarrage : `unitor-win64-driver`** (convention kebab-case).
 
-Justification :
+> **Nom actuel (2026-12-31) :** produit public **Unitor Win64 Bridge** ; slug de dépôt prévu **unitor-win64-bridge**. GitHub reste `unitor-win64-driver` jusqu’au renommage du dépôt.
+
+Justification d’origine :
 
 - Le terme **"Unitor"** fait référence à la famille de produits (Unitor8 / AMT8 / MT4 partagent la même architecture de protocole), sans reprendre le nom de la marque **Emagic**, qui reste une marque déposée (aujourd'hui propriété d'Apple suite au rachat de 2002). Le nom "Emagic" est volontairement absent du nom du projet pour limiter tout risque lié au droit des marques — il continue en revanche d'apparaître légitimement dans le README/la documentation technique à titre descriptif et d'interopérabilité (à l'image du projet de référence Prodikeys64, qui mentionne "Creative" dans sa description sans l'utiliser dans son nom de repo).
 - **"win64"** indique clairement la plateforme et l'architecture ciblées (Windows 64 bits), ce qui était le principal manque identifié dans les premières pistes de noms.

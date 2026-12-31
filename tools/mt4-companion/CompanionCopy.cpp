@@ -63,7 +63,7 @@ const char kNoteRepairCancelled[] =
 const char kNoteRepairFailed[] =
     "Try Repair Windows MIDI Service again. A Windows reboot is last resort.";
 const char kNoteUpdateFailed[] =
-    "Use Exit on the notification-area icon, then open Unitor MT4 Companion again.";
+    "Use Exit on the notification-area icon, then open Unitor Win64 Companion again.";
 const char kNoteLogonFailed[] = "Start with Windows was not saved. Try the checkbox again.";
 
 std::string withNotePrefix(const char* body)
