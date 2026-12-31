@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare and publish Unitor MT4 Bridge dual-flavor GitHub releases.
+"""Prepare and publish Unitor Win64 Bridge dual-flavor GitHub releases.
 
 Inspired by sibling Luthier publish/prepare-release.py — adapted for two Inno
 Setup flavors (win11-wms + win10-virtualmidi), not a PyInstaller multi-OS matrix.
@@ -42,14 +42,14 @@ class ReleasePaths:
 
     def setup_name(self, flavor: str) -> str:
         # Setup EXE names always use CMake project(VERSION) (no prerelease suffix).
-        return f"unitor-mt4-bridge-{self.artifact_version}-{flavor}-setup.exe"
+        return f"unitor-win64-bridge-{self.artifact_version}-{flavor}-setup.exe"
 
     def setup_path(self, flavor: str) -> Path:
         return self.release_dir / self.setup_name(flavor)
 
     @property
     def docs_archive(self) -> Path:
-        return self.release_dir / f"unitor-mt4-bridge-{self.version}-docs.zip"
+        return self.release_dir / f"unitor-win64-bridge-{self.version}-docs.zip"
 
     @property
     def checksums(self) -> Path:
@@ -67,7 +67,7 @@ class ReleasePaths:
 def read_cmake_version(root: Path = PROJECT_ROOT) -> str:
     text = (root / "CMakeLists.txt").read_text(encoding="utf-8")
     match = re.search(
-        r"project\s*\(\s*unitor-win64-driver\s+VERSION\s+(\d+\.\d+\.\d+)",
+        r"project\s*\(\s*unitor-win64-bridge\s+VERSION\s+(\d+\.\d+\.\d+)",
         text,
     )
     if not match:
@@ -155,18 +155,18 @@ def create_docs_archive(paths: ReleasePaths, *, force: bool) -> None:
 
     manuals: tuple[tuple[str, Path], ...] = (
         ("README.md", PROJECT_ROOT / "docs" / "user" / "README.md"),
-        ("unitor-mt4-bridge-win11-wms-user-guide.md", PROJECT_ROOT / "docs" / "user" / "unitor-mt4-bridge-win11-wms-user-guide.md"),
+        ("unitor-win64-bridge-win11-wms-user-guide.md", PROJECT_ROOT / "docs" / "user" / "unitor-win64-bridge-win11-wms-user-guide.md"),
         (
-            "unitor-mt4-bridge-win11-wms-guide-utilisateur.md",
-            PROJECT_ROOT / "docs" / "user" / "unitor-mt4-bridge-win11-wms-guide-utilisateur.md",
+            "unitor-win64-bridge-win11-wms-guide-utilisateur.md",
+            PROJECT_ROOT / "docs" / "user" / "unitor-win64-bridge-win11-wms-guide-utilisateur.md",
         ),
         (
-            "unitor-mt4-bridge-win10-virtualmidi-user-guide.md",
-            PROJECT_ROOT / "docs" / "user" / "unitor-mt4-bridge-win10-virtualmidi-user-guide.md",
+            "unitor-win64-bridge-win10-virtualmidi-user-guide.md",
+            PROJECT_ROOT / "docs" / "user" / "unitor-win64-bridge-win10-virtualmidi-user-guide.md",
         ),
         (
-            "unitor-mt4-bridge-win10-virtualmidi-guide-utilisateur.md",
-            PROJECT_ROOT / "docs" / "user" / "unitor-mt4-bridge-win10-virtualmidi-guide-utilisateur.md",
+            "unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md",
+            PROJECT_ROOT / "docs" / "user" / "unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md",
         ),
         (
             "license-and-backends.md",
@@ -432,7 +432,7 @@ def gh_release_create(paths: ReleasePaths, *, prerelease: bool) -> None:
             "--repo",
             GITHUB_REPO,
             "--title",
-            f"Unitor MT4 Bridge {paths.version}",
+            f"Unitor Win64 Bridge {paths.version}",
             "--notes-file",
             str(paths.notes),
             *assets,
@@ -450,7 +450,7 @@ def publish_ci(paths: ReleasePaths, *, yes: bool, prerelease: bool | None) -> No
     confirm_or_abort(
         yes=yes,
         prompt=(
-            f"Ready to publish-ci Unitor MT4 Bridge {paths.version}\n"
+            f"Ready to publish-ci Unitor Win64 Bridge {paths.version}\n"
             f"  Upload-only: remote tag AND GitHub Release must already exist.\n"
             f"  Assets: {paths.release_dir}"
         ),
@@ -479,14 +479,14 @@ def publish_release(
     confirm_or_abort(
         yes=yes,
         prompt=(
-            f"Ready to publish Unitor MT4 Bridge {paths.version}\n"
+            f"Ready to publish Unitor Win64 Bridge {paths.version}\n"
             f"  Creates annotated tag {tag}"
             + ("" if skip_tag_push else " and pushes it to origin")
             + f"\n  Then uploads both Setup flavors + docs from {paths.release_dir}"
         ),
     )
 
-    _run(["git", "tag", "-a", tag, "-m", f"Unitor MT4 Bridge {paths.version}"])
+    _run(["git", "tag", "-a", tag, "-m", f"Unitor Win64 Bridge {paths.version}"])
     if not skip_tag_push:
         _run(["git", "push", "origin", tag])
     gh_release_create(paths, prerelease=prerelease)
@@ -519,7 +519,7 @@ def build_paths(version: str | None) -> ReleasePaths:
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Prepare Unitor MT4 Bridge release assets under _local/releases/X.Y.Z/ "
+            "Prepare Unitor Win64 Bridge release assets under _local/releases/X.Y.Z/ "
             "(dual win11-wms + win10-virtualmidi Setups; semver without v prefix)."
         ),
     )
@@ -537,7 +537,7 @@ def main() -> int:
         "--source-dir",
         type=Path,
         default=None,
-        help="Directory containing unitor-mt4-bridge-*-{flavor}-setup.exe",
+        help="Directory containing unitor-win64-bridge-*-{flavor}-setup.exe",
     )
 
     sub.add_parser(

@@ -1,4 +1,4 @@
-# Barème de clarté BMad (unitor-win64-driver) — SSOT
+# Barème de clarté BMad (unitor-win64-bridge) — SSOT
 
 Ce document est la **référence unique** pour le chat avec Guillaume pendant :
 

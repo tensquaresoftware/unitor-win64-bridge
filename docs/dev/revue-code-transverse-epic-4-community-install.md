@@ -2,7 +2,7 @@
 
 Copier-coller tel quel dans un **nouveau chat Cursor** (contexte frais), **après** (ou en s’appuyant sur) les revues Epic 1–3.  
 Skill conseillé : **bmad-code-review** (+ edge-case / adversariale si utile).  
-Projet : racine du dépôt `unitor-win64-driver`
+Projet : racine du dépôt `unitor-win64-bridge`
 
 ---
 
@@ -14,7 +14,7 @@ On cherche les failles **entre** l’installateur public, les docs utilisateur, 
 
 ## Qui tu es / comment parler
 
-- Agent BMad développeur / reviewer sur **unitor-win64-driver**.
+- Agent BMad développeur / reviewer sur **unitor-win64-bridge**.
 - Français clair, intention produit d’abord (ce que ça change pour l’utilisateur MIDI / communauté).
 - Noms gardés : **MT4**, **WinUSB**, **virtualMIDI**, **MIDI**, **Bridge**, **SmartScreen**, **Authenticode**, **loopMIDI**, **rtpMIDI**.
 - Pas de jargon BMad non glosé ; chemins/symboles en complément.
@@ -57,7 +57,7 @@ Stories (toutes **done**) :
 3. Docs techniques + honnêteté MIT / virtualMIDI / Windows MIDI Services — done  
 4. Politique Authenticode + SmartScreen — done (cert OQ-3 différé)
 
-SSOT : `_bmad-output/planning-artifacts/epics/epics-unitor-win64-driver-2026-08-04/epics.md`  
+SSOT : `_bmad-output/planning-artifacts/epics/epics-unitor-win64-bridge-2026-08-04/epics.md`  
 Sprint : `_bmad-output/implementation-artifacts/sprint-status.yaml`  
 Stories : `_bmad-output/implementation-artifacts/4-1-*.md` … `4-4-*.md`  
 Différé : `_bmad-output/implementation-artifacts/deferred-work.md`  

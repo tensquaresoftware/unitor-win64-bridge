@@ -1,13 +1,13 @@
 # Unregister Auto-Start for the interactive user (Story 4.1 uninstall hygiene).
 # Clears Task Scheduler and HKCU Run via Bridge --unregister-auto-start,
-# plus Unitor MT4 Companion logon (HKCU Run UnitorMt4Companion).
+# plus Unitor Win64 Companion logon (HKCU Run UnitorMt4Companion).
 #
 # Used by public-installer.iss [UninstallRun] (runascurrentuser) and by operators.
 # Writes ProgramData exit marker for elevated-uninstall verification (not LocalAppData).
 #
 # Usage:
 #   .\installer\unregister-autostart-user.ps1
-#   .\installer\unregister-autostart-user.ps1 -BridgePath "C:\Program Files\Ten Square Software\Unitor MT4 Bridge\Bridge.exe"
+#   .\installer\unregister-autostart-user.ps1 -BridgePath "C:\Program Files\Ten Square Software\Unitor Win64 Bridge\Bridge.exe"
 
 [CmdletBinding()]
 param(
@@ -28,7 +28,7 @@ function Write-UnregisterExitMarker
     param([int]$Code)
 
     # ProgramData is visible to both runascurrentuser helper and elevated uninstall Code.
-    $dir = Join-Path $env:ProgramData "Ten Square Software\Unitor MT4 Bridge"
+    $dir = Join-Path $env:ProgramData "Ten Square Software\Unitor Win64 Bridge"
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     $marker = Join-Path $dir "last-autostart-unregister.exit"
     Set-Content -LiteralPath $marker -Value "$Code" -Encoding ascii
@@ -62,7 +62,7 @@ Unregister-CompanionLogon
 
 if (-not $BridgePath)
 {
-    $default = Join-Path ${env:ProgramFiles} "Ten Square Software\Unitor MT4 Bridge\Bridge.exe"
+    $default = Join-Path ${env:ProgramFiles} "Ten Square Software\Unitor Win64 Bridge\Bridge.exe"
     if (Test-Path -LiteralPath $default)
     {
         $BridgePath = $default

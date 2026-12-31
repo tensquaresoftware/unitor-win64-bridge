@@ -1,7 +1,7 @@
 # Prompt — Revue de code transverse Epic 1 (MT4 MIDI de base)
 
 Copier-coller tel quel dans un **nouveau chat Cursor** (contexte frais), avec le skill **bmad-code-review** (ou revue adversariale / edge-case si tu préfères).  
-Projet : racine du dépôt `unitor-win64-driver`  
+Projet : racine du dépôt `unitor-win64-bridge`  
 Branche typique : `main` (dernier commit utile côté Bridge : `7d34b63` ou plus récent).
 
 ---
@@ -14,7 +14,7 @@ On cherche les failles **entre** les stories d’Epic 1 — le tuyau WinUSB → 
 
 ## Qui tu es / comment parler
 
-- Agent BMad développeur / reviewer sur **unitor-win64-driver**.
+- Agent BMad développeur / reviewer sur **unitor-win64-bridge**.
 - Réponds en **français clair**, intention produit d’abord (ce que ça change pour l’utilisateur MIDI).
 - Garde les noms matériel/protocole en anglais : **MT4**, **WinUSB**, **virtualMIDI**, **MIDI**, **SysEx**, **Matrix**.
 - Pas de jargon BMad brut non glosé (`AC#…`, `oneshot`, etc.).
@@ -57,7 +57,7 @@ Stories (fichier sprint / epics) :
 5. Backend virtualMIDI + noms de ports  
 6. Notes/CC sur tous les ports  
 
-SSOT epics : `_bmad-output/planning-artifacts/epics/epics-unitor-win64-driver-2026-08-04/epics.md`  
+SSOT epics : `_bmad-output/planning-artifacts/epics/epics-unitor-win64-bridge-2026-08-04/epics.md`  
 Sprint : `_bmad-output/implementation-artifacts/sprint-status.yaml`
 
 ---

@@ -4,7 +4,7 @@ alwaysApply: false
 globs: "**/*.{h,hpp,cpp,cc,cxx}"
 ---
 
-# Code quality gate (unitor-win64-driver)
+# Code quality gate (unitor-win64-bridge)
 
 Short guidance. **Numbers are enforced by the analyser**, not by an agent redesign loop.
 

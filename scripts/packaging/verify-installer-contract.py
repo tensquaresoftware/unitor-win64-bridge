@@ -40,7 +40,7 @@ ISS_SHARED_NEEDLES: tuple[tuple[str, str], ...] = (
     ("UnregisterCompanionLogonBestEffort", "Companion logon abort/uninstall hygiene"),
     ("RemoveLeftoverWin11Companion", "Win10 flavor leftover Companion cleanup"),
     ("CompanionWin11SuccessNote", "Win11 success page Companion honesty"),
-    ("Unitor MT4 Companion", "Win11 companion Start Menu name"),
+    ("Unitor Win64 Companion", "Win11 companion Start Menu name"),
     ("UnitorMt4Companion", "Companion HKCU Run value name"),
     (PUBLISHER_URL, "real publisher URL"),
     ("builds\\release\\Release", "Release default BridgeSource"),
@@ -72,10 +72,10 @@ SMOKE_REQUIRED_ITEMS: tuple[str, ...] = (
 )
 
 USER_GUIDES: tuple[Path, ...] = (
-    REPO / "docs" / "user" / "unitor-mt4-bridge-win11-wms-user-guide.md",
-    REPO / "docs" / "user" / "unitor-mt4-bridge-win11-wms-guide-utilisateur.md",
-    REPO / "docs" / "user" / "unitor-mt4-bridge-win10-virtualmidi-user-guide.md",
-    REPO / "docs" / "user" / "unitor-mt4-bridge-win10-virtualmidi-guide-utilisateur.md",
+    REPO / "docs" / "user" / "unitor-win64-bridge-win11-wms-user-guide.md",
+    REPO / "docs" / "user" / "unitor-win64-bridge-win11-wms-guide-utilisateur.md",
+    REPO / "docs" / "user" / "unitor-win64-bridge-win10-virtualmidi-user-guide.md",
+    REPO / "docs" / "user" / "unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md",
 )
 
 
@@ -182,10 +182,10 @@ def _assert_companion_win11_only(iss_text: str) -> None:
     ):
         fail("Mt4Companion.exe payload must stay inside #if !RequireVirtualMidi")
     if not re.search(
-        r"#if !RequireVirtualMidi\s+Name: \"\{group\}\\Unitor MT4 Companion\"",
+        r"#if !RequireVirtualMidi\s+Name: \"\{group\}\\Unitor Win64 Companion\"",
         iss_text,
     ):
-        fail("Unitor MT4 Companion Start Menu shortcut must stay inside #if !RequireVirtualMidi")
+        fail("Unitor Win64 Companion Start Menu shortcut must stay inside #if !RequireVirtualMidi")
     if not re.search(
         r"#if RequireVirtualMidi\s+\[InstallDelete\]",
         iss_text,
@@ -221,7 +221,7 @@ def _assert_iss_dual_flavor_gates(iss_text: str) -> None:
         ('find /I "RUNNING"', "midisrv must be RUNNING"),
         ("EmptyPortsNotSuccess", "empty MIDI port honesty"),
         ("A7C3E91F-4B2D-4E8A-9F1C-6D5E8A3B2C10", "single AppId"),
-        ("unitor-mt4-bridge-", "lowercase SetupBaseName prefix"),
+        ("unitor-win64-bridge-", "lowercase SetupBaseName prefix"),
         ("OutputDir=..\\dist", "dist/ Inno output"),
     )
     for needle, label in needles:
@@ -349,7 +349,7 @@ def check_prepare_release(prepare_py: Path) -> None:
     for needle, label in (
         ("win11-wms", "Win11 flavor"),
         ("win10-virtualmidi", "Win10 flavor"),
-        ("unitor-mt4-bridge-", "lowercase asset name prefix"),
+        ("unitor-win64-bridge-", "lowercase asset name prefix"),
         ("publish-ci", "CI publish command"),
         ("SHA256SUMS", "checksums"),
         ("_local", "gitignored staging"),
@@ -374,10 +374,10 @@ def check_cmake_version_ssot() -> None:
     if "bridge-version.txt" not in cmake_text:
         fail("CMakeLists.txt must emit bridge-version.txt for packaging SSOT")
     if not re.search(
-        r"project\s*\(\s*unitor-win64-driver\s+VERSION\s+\d+\.\d+\.\d+",
+        r"project\s*\(\s*unitor-win64-bridge\s+VERSION\s+\d+\.\d+\.\d+",
         cmake_text,
     ):
-        fail("CMakeLists.txt must declare project(unitor-win64-driver VERSION x.y.z)")
+        fail("CMakeLists.txt must declare project(unitor-win64-bridge VERSION x.y.z)")
     must_contain(
         REPO / "src" / "App" / "BridgeVersion.h.in",
         "kBridgeVersionString",
@@ -444,12 +444,12 @@ def _assert_win11_companion_guide_honesty() -> None:
     must_contain(win11_fr, "traite l’USB comme connecté", "Win11 FR USB inference honesty")
     must_contain(
         win11_en,
-        "open **Unitor MT4 Companion**",
+        "open **Unitor Win64 Companion**",
         "Win11 EN reboot last-resort Companion",
     )
     must_contain(
         win11_fr,
-        "ouvrez **Unitor MT4 Companion**",
+        "ouvrez **Unitor Win64 Companion**",
         "Win11 FR reboot last-resort Companion",
     )
     must_contain(win11_en, "removed Companion", "Win11 EN other-account Companion leftover")
@@ -489,9 +489,9 @@ def check_authenticode_surfaces(iss_text: str, build_text: str) -> None:
     must_contain(win11_en, "Run anyway", "Win11 EN SmartScreen mitigation")
     must_contain(win11_en, "Digital Signatures", "Win11 EN signed-check tip")
     must_contain(win11_en, "does **not** pause", "Win11 EN plug-before-Setup")
-    must_contain(win11_en, "Unitor MT4 Companion", "Win11 EN companion recovery")
-    must_contain(win11_fr, "Unitor MT4 Companion", "Win11 FR companion recovery")
-    must_contain(user_router, "Unitor MT4 Companion", "README companion reading order")
+    must_contain(win11_en, "Unitor Win64 Companion", "Win11 EN companion recovery")
+    must_contain(win11_fr, "Unitor Win64 Companion", "Win11 FR companion recovery")
+    must_contain(user_router, "Unitor Win64 Companion", "README companion reading order")
     must_contain(win11_en, "Windows MIDI Services is missing", "Win11 EN WMS-missing recovery")
     must_contain(win11_fr, "Exécuter quand même", "Win11 FR SmartScreen mitigation")
     must_contain(win11_fr, "Débloquer", "Win11 FR SmartScreen Unblock")

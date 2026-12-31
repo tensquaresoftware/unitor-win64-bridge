@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Release guide — dual Setups
 author: Guillaume DUPONT
 created: 2026-08-21
@@ -9,7 +9,7 @@ updated: 2026-12-21
 
 # Release guide (operators)
 
-Primary path for publishing **Unitor MT4 Bridge** binaries: in-repo automation that stages **both** editions for one semantic version, then attaches them to one GitHub tag/Release. Hand-zipping is not the supported procedure.
+Primary path for publishing **Unitor Win64 Bridge** binaries: in-repo automation that stages **both** editions for one semantic version, then attaches them to one GitHub tag/Release. Hand-zipping is not the supported procedure.
 
 Layout (inspired by Luthier):
 
@@ -26,11 +26,11 @@ There is **no** root `installers/` folder. Do not confuse `installer/` (sources)
 
 | Item | Pattern | Example |
 |---|---|---|
-| GitHub Release title | `Unitor MT4 Bridge X.Y.Z` | `Unitor MT4 Bridge 0.1.0` |
+| GitHub Release title | `Unitor Win64 Bridge X.Y.Z` | `Unitor Win64 Bridge 0.1.0` |
 | Tag / folder | bare `X.Y.Z` (optional `X.Y.Z-rc1`) | `0.1.0` / `0.1.0-rc1` |
-| Win11 Setup | `unitor-mt4-bridge-{cmake-ver}-win11-wms-setup.exe` | `unitor-mt4-bridge-0.1.0-win11-wms-setup.exe` |
-| Win10 Setup | `unitor-mt4-bridge-{cmake-ver}-win10-virtualmidi-setup.exe` | `unitor-mt4-bridge-0.1.0-win10-virtualmidi-setup.exe` |
-| Docs zip | `unitor-mt4-bridge-{tag}-docs.zip` | `unitor-mt4-bridge-0.1.0-docs.zip` |
+| Win11 Setup | `unitor-win64-bridge-{cmake-ver}-win11-wms-setup.exe` | `unitor-win64-bridge-0.1.0-win11-wms-setup.exe` |
+| Win10 Setup | `unitor-win64-bridge-{cmake-ver}-win10-virtualmidi-setup.exe` | `unitor-win64-bridge-0.1.0-win10-virtualmidi-setup.exe` |
+| Docs zip | `unitor-win64-bridge-{tag}-docs.zip` | `unitor-win64-bridge-0.1.0-docs.zip` |
 | Notes | `RELEASE_NOTES.md` (generated GitHub Release body) | staged under `_local/releases/{tag}/` |
 | Checksums | `SHA256SUMS.txt` | staged + uploaded with the Release |
 
@@ -51,8 +51,8 @@ If both run, the second upload can clobber assets or waste a build. Prefer tag-p
 
 | Flavor | Setup name pattern | Default MIDI backend | virtualMIDI gate |
 |---|---|---|---|
-| **win11-wms** | `unitor-mt4-bridge-{version}-win11-wms-setup.exe` | Windows MIDI Services | No |
-| **win10-virtualmidi** | `unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe` | virtualMIDI | Yes — user must already have `teVirtualMIDI.dll` |
+| **win11-wms** | `unitor-win64-bridge-{version}-win11-wms-setup.exe` | Windows MIDI Services | No |
+| **win10-virtualmidi** | `unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe` | virtualMIDI | Yes — user must already have `teVirtualMIDI.dll` |
 
 Both flavors share **one** Windows product identity (`AppId`): installing one Setup **replaces** the other under Program Files and Auto-Start. There is no side-by-side install.
 
@@ -81,7 +81,7 @@ cmake -S . -B builds/release -A x64
 cmake --build builds/release --config Release
 
 .\scripts\packaging\build-public-installer.ps1 -BridgeDir builds\release\Release -Flavor both
-# → dist/unitor-mt4-bridge-*-setup.exe
+# → dist/unitor-win64-bridge-*-setup.exe
 
 python scripts/packaging/prepare-release.py pack
 python scripts/packaging/prepare-release.py finalize

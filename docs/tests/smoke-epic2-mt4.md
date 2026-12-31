@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Smoke Epic 2 — MT4 (horloge, MTC, SysEx, Matrix-Control, longévité)
 author: Guillaume DUPONT
 created: 2026-08-05
@@ -155,7 +155,7 @@ Tu peux utiliser **deux câbles DIN** en même temps (un dans chaque sens) pour 
 
 ### 0.3 Code à tester (PC seulement)
 
-1. Sync / pull du dépôt `unitor-win64-driver` sur le PC Windows — état qui contient **toutes** les stories Epic 2. → ✅
+1. Sync / pull du dépôt `unitor-win64-bridge` sur le PC Windows — état qui contient **toutes** les stories Epic 2. → ✅
 2. Terminal à la **racine** du dépôt (`CMakeLists.txt`, `src/`, `installer/`). → ✅
 3. Note commit (`git rev-parse --short HEAD`) et/ou chemin de `Bridge.exe`. → ✅ — `49b294a` — `builds\debug\Debug\Bridge.exe`
 

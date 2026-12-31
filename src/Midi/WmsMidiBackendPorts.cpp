@@ -113,7 +113,7 @@ wms_virtual::MidiVirtualDeviceCreationConfig makeCreationConfig(
 {
     auto config = wms_virtual::MidiVirtualDeviceCreationConfig(
         wideName,
-        L"Unitor MT4 Bridge virtual endpoint",
+        L"Unitor Win64 Bridge virtual endpoint",
         L"Ten Square Software",
         makeDeclaredEndpointInfo(wideName, instanceSuffix));
     config.CreateOnlyUmpEndpoints(false);
@@ -250,7 +250,7 @@ bool createPortFace(const CreatePortFaceArgs& args, std::string& errorOut)
 
 bool WmsMidiBackend::createDirectionalEndpoints(const PortNameSet& names, std::string& errorOut)
 {
-    impl_->session = midicore::MidiSession::Create(L"Unitor MT4 Bridge");
+    impl_->session = midicore::MidiSession::Create(L"Unitor Win64 Bridge");
     if (impl_->session == nullptr)
     {
         errorOut = "MidiSession::Create returned null";

@@ -1,10 +1,10 @@
-# Prompt BMad — démarrage de l’étude unitor-win64-driver
+# Prompt BMad — démarrage de l’étude unitor-win64-bridge
 
 ---
 
 ## Consigne à BMad
 
-Démarre un **projet greenfield** avec la méthode BMad pour `unitor-win64-driver`.
+Démarre un **projet greenfield** avec la méthode BMad pour `unitor-win64-bridge`.
 
 Parcours souhaité (adapte si `bmad-help` propose mieux, mais ne saute pas l’essentiel) :
 
@@ -41,7 +41,7 @@ Lire en priorité dans le dépôt :
 
 **Utilité.** Besoin exprimé depuis des années (forums Mod Wiggler, Gearspace, Cockos, etc.).
 
-**Nom du dépôt.** `unitor-win64-driver` (kebab-case). « Unitor » = famille de protocole ; « Emagic » volontairement absent du nom (marque, aujourd’hui Apple) mais OK dans docs descriptives.
+**Nom du dépôt.** `unitor-win64-bridge` (kebab-case). « Unitor » = famille de protocole ; « Emagic » volontairement absent du nom (marque, aujourd’hui Apple) mais OK dans docs descriptives.
 
 ---
 

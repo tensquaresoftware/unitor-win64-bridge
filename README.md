@@ -1,4 +1,4 @@
-﻿# unitor-win64-driver
+﻿# unitor-win64-bridge
 
 **Hobby / source-available** usermode bridge that makes Emagic Unitor-family USB MIDI interfaces work again on modern Windows — starting with the **MT4**.
 
@@ -6,7 +6,7 @@ Built first for personal studio use (Matrix-Control and daily MIDI). Shared free
 
 There is no official 64-bit Emagic driver. The last vendor package targeted Windows XP (32-bit). Under Windows 10/11 the device enumerates over USB, but the stock class driver does not understand Emagic’s proprietary cable mapping, so DAWs never see usable MIDI ports.
 
-This project fixes that **without a custom kernel driver**: Microsoft **WinUSB** in user mode, an original Emagic protocol layer, and virtual MIDI ports exposed to your DAW via **Unitor MT4 Bridge**.
+This project fixes that **without a custom kernel driver**: Microsoft **WinUSB** in user mode, an original Emagic protocol layer, and virtual MIDI ports exposed to your DAW via **Unitor Win64 Bridge**.
 
 ## Project posture (read this first)
 
@@ -35,7 +35,7 @@ Course correction detail: [`_bmad-output/planning-artifacts/sprint-change-propos
 
 | Who you are | Where to go |
 | --- | --- |
-| MT4 owner / musician | [`docs/user/README.md`](docs/user/README.md) → Win11 [EN](docs/user/unitor-mt4-bridge-win11-wms-user-guide.md)/[FR](docs/user/unitor-mt4-bridge-win11-wms-guide-utilisateur.md) or Win10 [EN](docs/user/unitor-mt4-bridge-win10-virtualmidi-user-guide.md)/[FR](docs/user/unitor-mt4-bridge-win10-virtualmidi-guide-utilisateur.md) |
+| MT4 owner / musician | [`docs/user/README.md`](docs/user/README.md) → Win11 [EN](docs/user/unitor-win64-bridge-win11-wms-user-guide.md)/[FR](docs/user/unitor-win64-bridge-win11-wms-guide-utilisateur.md) or Win10 [EN](docs/user/unitor-win64-bridge-win10-virtualmidi-user-guide.md)/[FR](docs/user/unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md) |
 | Contributor / builder | [`contributing.md`](contributing.md) + [`docs/dev/contributor-dual-machine-loop.md`](docs/dev/contributor-dual-machine-loop.md) |
 | Releaser | [`docs/dev/release-guide.md`](docs/dev/release-guide.md) |
 | License / backends | [License](#license) + [`docs/dev/license-and-backends.md`](docs/dev/license-and-backends.md) |
@@ -85,7 +85,7 @@ A KMDF / PortCls stack needs the WDK, Microsoft attestation signing for Secure B
 - Contributor docs: WinUSB bind, license honesty, Authenticode/SmartScreen policy (no certificate in this line), Windows work machine, [release guide](docs/dev/release-guide.md)
 - Product changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
-**Community download shape:** `unitor-mt4-bridge-{version}-win11-wms-setup.exe` and `unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe` for the same version (plus docs zip). Win10 still requires **user-installed** virtualMIDI — never an embedded DLL from this project.
+**Community download shape:** `unitor-win64-bridge-{version}-win11-wms-setup.exe` and `unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe` for the same version (plus docs zip). Win10 still requires **user-installed** virtualMIDI — never an embedded DLL from this project.
 
 ## Scope
 
@@ -104,7 +104,7 @@ A KMDF / PortCls stack needs the WDK, Microsoft attestation signing for Secure B
 - Paid code signing
 - Marketing this as a polished commercial installer product
 
-Capabilities overview: [Win11 what works](docs/user/unitor-mt4-bridge-win11-wms-user-guide.md#know-what-works-and-what-does-not) · [Win10 what works](docs/user/unitor-mt4-bridge-win10-virtualmidi-user-guide.md#know-what-works-and-what-does-not) (start at [`docs/user/README.md`](docs/user/README.md)).
+Capabilities overview: [Win11 what works](docs/user/unitor-win64-bridge-win11-wms-user-guide.md#know-what-works-and-what-does-not) · [Win10 what works](docs/user/unitor-win64-bridge-win10-virtualmidi-user-guide.md#know-what-works-and-what-does-not) (start at [`docs/user/README.md`](docs/user/README.md)).
 
 User-facing Unitor8 / AMT8 manual (functional reference):  
 https://www.deepsonic.ch/deep/docs_manuals/emagic_unitor8_mkII_amt8_manual.pdf
@@ -166,11 +166,13 @@ bash scripts/quality/run_quality_gate.sh
 
 ## Name & trademarks
 
-The repository is named **unitor-win64-driver** on purpose:
+The public product name is **Unitor Win64 Bridge**. The repository slug is **unitor-win64-bridge**:
 
 - **Unitor** refers to the product *family* sharing one protocol architecture, without putting the **Emagic** trademark in the project name (Emagic was acquired by Apple in 2002).
-- **win64** states the platform clearly.
-- **driver** is the word users search for, even though the implementation is WinUSB + usermode bridge + virtual MIDI — not a classic kernel MIDI driver.
+- **Win64** states the Windows 64-bit platform that musicians search for, after the last official Emagic package stopped at 32-bit Windows.
+- **Bridge** describes the usermode program: Microsoft **WinUSB** talks to the device, and this software exposes virtual MIDI ports to the DAW.
+
+Until the GitHub repository itself is renamed, clone and release URLs still use `tensquaresoftware/unitor-win64-driver`. Musician docs keep the word **driver** in the first paragraph, because that is the search term for the missing 64-bit package.
 
 Emagic, Unitor, AMT, MT4, and related names remain trademarks of their respective owners. They appear here only for descriptive / interoperability purposes.
 
@@ -180,7 +182,7 @@ Three separate claims — do not collapse them:
 
 | Claim | Meaning |
 | --- | --- |
-| **PolyForm Noncommercial 1.0.0 (this repo)** | Bridge sources, installer scripts, and project docs under [`LICENSE`](LICENSE) — Required Notice: Copyright 2026 **Ten Square Software**. This is **source-available**, not OSI open source. Official Unitor MT4 Bridge and Setup binaries may be used under the additional end-user grant, including for commercial music production. Commercial use of the source, commercial redistribution, or a competing product based on this work require a **separate agreement** with Ten Square Software. |
+| **PolyForm Noncommercial 1.0.0 (this repo)** | Bridge sources, installer scripts, and project docs under [`LICENSE`](LICENSE) — Required Notice: Copyright 2026 **Ten Square Software**. This is **source-available**, not OSI open source. Official Unitor Win64 Bridge and Setup binaries may be used under the additional end-user grant, including for commercial music production. Commercial use of the source, commercial redistribution, or a competing product based on this work require a **separate agreement** with Ten Square Software. |
 | **virtualMIDI (proprietary)** | Tobias Erichsen’s driver / SDK — **not** covered by this repository license. Community **Win10** path = user **self-install** only; also lab/personal. Eval typically means [loopMIDI / rtpMIDI](https://www.tobias-erichsen.de/software/virtualmidi/virtualmidi-sdk.html) (or any install that provides `teVirtualMIDI.dll`). **Do not** embed or redistribute the SDK/DLL/MSI from this project (OQ-1). |
 | **Windows MIDI Services (community Win11)** | Shipping **Win11** community comfort backend behind the same `MidiBackend` abstraction — public ready-to-run path without a virtualMIDI prerequisite |
 

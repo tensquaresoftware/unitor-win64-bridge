@@ -4,7 +4,7 @@
 
 #include <string>
 
-inline constexpr const char* kCompanionProductName = "Unitor MT4 Companion";
+inline constexpr const char* kCompanionProductName = "Unitor Win64 Companion";
 inline constexpr const char* kCompanionRestartArgs = "--start-session --midi-backend=wms";
 inline constexpr wchar_t kCompanionBridgeExeName[] = L"Bridge.exe";
 inline constexpr int kMidiEnumTimeoutSeconds = 20;

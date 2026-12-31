@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Guide opérateur — Smoke 4.1 sur PC Win10 propre
 author: Guillaume DUPONT
 created: 2026-08-10
@@ -32,7 +32,7 @@ Sur PC propre, le Setup **échoue honnêtement** à l’association WinUSB sans 
 |---|---|
 | PC **Windows 10 x64** « propre » | Claim lab obligatoire pour la 4.1 |
 | **MT4** USB + alimentation | Lignes WinUSB / ports |
-| Clé USB (ou autre transfert) | Apporter le fichier `unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe` |
+| Clé USB (ou autre transfert) | Apporter le fichier `unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe` |
 | Installateur **loopMIDI** ou **rtpMIDI** (Tobias) | Installe le pilote virtualMIDI (`teVirtualMIDI.dll`) |
 | MIDI-OX ou une DAW (Live, etc.) | Voir les ports après install (optionnel mais utile pour la ligne 6) |
 | Droits **Administrateur** une fois | Créer / restaurer un point de restauration ; UAC de l’installateur Unitor |
@@ -40,7 +40,7 @@ Sur PC propre, le Setup **échoue honnêtement** à l’association WinUSB sans 
 
 **Ce PC ne doit pas avoir déjà :**
 
-- Unitor MT4 Bridge / Ten Square Software installé
+- Unitor Win64 Bridge / Ten Square Software installé
 - Association WinUSB MT4 faite à la main / Zadig « pour gagner du temps »
 - Auto-Start Bridge déjà enregistré
 
@@ -63,7 +63,7 @@ python scripts\packaging\verify-installer-contract.py
 3. Récupère le fichier :
 
 ```text
-dist\unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe
+dist\unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe
 ```
 
 4. Copie-le sur la clé USB (avec ce guide si tu veux).
@@ -113,7 +113,7 @@ But : figer un Windows **sans** Unitor, **sans** association WinUSB MT4 faite pa
 ### Limites (honnêteté lab)
 
 - Un point de restauration annule surtout **fichiers système, pilotes, réglages Windows** liés à la protection système. Ce n’est pas une image disque complète (pas un clone BitLocker / pas un « reset usine »).
-- Les **fichiers personnels** dans Documents / Bureau ne sont en général **pas** effacés par une restauration — pratique pour garder notes et `unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe` sur le Bureau ou une clé USB.
+- Les **fichiers personnels** dans Documents / Bureau ne sont en général **pas** effacés par une restauration — pratique pour garder notes et `unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe` sur le Bureau ou une clé USB.
 - Après restauration, vérifie quand même Applications + `teVirtualMIDI.dll` + absence d’Unitor (voir contrôle ci-dessous). Si quelque chose reste, note-le ; au pire, désinstalle à la main ou refais un point plus tôt la prochaine fois.
 - La **protection système** doit être **activée** sur le disque système (souvent `C:`). Sinon Windows refuse de créer un point.
 
@@ -150,8 +150,8 @@ Si la commande échoue avec un message sur la fréquence des points : Windows li
 2. Recherche → `Créer un point de restauration` → **Protection du système** → **Restauration du système…**
 3. **Suivant** → choisis le point `Avant installation MT4` (ou le tien) → suis l’assistant (redémarrage).
 4. Après reboot, contrôle rapide « état propre » :
-   - Pas d’entrée **Unitor MT4 Bridge** / Ten Square dans Applications
-   - Pas de `C:\Program Files\Ten Square Software\Unitor MT4 Bridge\`
+   - Pas d’entrée **Unitor Win64 Bridge** / Ten Square dans Applications
+   - Pas de `C:\Program Files\Ten Square Software\Unitor Win64 Bridge\`
    - `C:\Windows\System32\teVirtualMIDI.dll` **absent** si tu veux rejouer la **ligne 4** (sinon réinstalle / désinstalle virtualMIDI selon le scénario)
    - MT4 non déjà forcé sous WinUSB « à la main »
 5. Reprends à **Étape 1** (ligne 4). Tu peux laisser le **même** point de restauration tant que tu restaures **avant** de le recréer ; recrée un point neuf seulement si tu as installé d’autres logiciels hors smoke entre deux campagnes.
@@ -166,10 +166,10 @@ Sur une machine dédiée lab : **machine virtuelle** + instantané (snapshot) Hy
 
 **Prérequis :** `teVirtualMIDI.dll` **absent** de `C:\Windows\System32\` (PC vraiment propre = souvent déjà le cas).
 
-1. Lance `unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe` (double-clic).
+1. Lance `unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe` (double-clic).
 2. Windows / SmartScreen peut avertir (binaire non signé public) : note-le, continue seulement si tu acceptes le risque lab — ce n’est **pas** le smoke Authenticode (story 4.4). (GD : modale "Voulez-vous autoriser cette application provenant d'un éduteur inconnu à apporter des modifications à votre ordinateur" - en-tête fond jaune)
 3. **Attendu :** une boîte d’erreur **en anglais** qui explique d’installer loopMIDI ou rtpMIDI, puis l’installateur **s’arrête**.  
-   Pas d’écran de succès. Pas de « Unitor MT4 Bridge » dans Applications. (GD : OK)
+   Pas d’écran de succès. Pas de « Unitor Win64 Bridge » dans Applications. (GD : OK)
 4. Note **Pass** ou **Fail** sur la ligne **4**.
 
 Si virtualMIDI est déjà là par surprise : désinstalle loopMIDI/rtpMIDI (ou le produit Tobias), redémarre si besoin, vérifie l’absence de `teVirtualMIDI.dll`, recommence cette étape.
@@ -189,7 +189,7 @@ GD : OK
 ## Étape 3 — Lignes 1, 2, 3, 5, 7 : parcours succès avec MT4
 
 1. Branche le **MT4** (alimentation + USB).
-2. Relance `unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe`.
+2. Relance `unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe`.
 3. Accepte l’**UAC** une fois (admin pour Program Files + association pilote) — c’est normal.
 4. Parcours le wizard en observant :
    - peu d’étapes, peu de jargon → ligne **1**
@@ -202,7 +202,7 @@ GD : OK
 Chemin d’install attendu :
 
 ```text
-C:\Program Files\Ten Square Software\Unitor MT4 Bridge\Bridge.exe
+C:\Program Files\Ten Square Software\Unitor Win64 Bridge\Bridge.exe
 ```
 
 ### Si l’association WinUSB échoue (INF non signé)
@@ -240,7 +240,7 @@ Note **Pass** / **Fail** ligne **6**.
 Ouvre une invite **non admin** :
 
 ```powershell
-cd "C:\Program Files\Ten Square Software\Unitor MT4 Bridge"
+cd "C:\Program Files\Ten Square Software\Unitor Win64 Bridge"
 .\Bridge.exe --version
 .\Bridge.exe --test-port-names
 .\Bridge.exe --test-mapper
@@ -260,7 +260,7 @@ Note **Pass** / **Fail** ligne **9**.
 
 ## Étape 6 — Ligne 8 : désinstallation propre
 
-1. Paramètres → Applications → **Unitor MT4 Bridge** (éditeur Ten Square Software) → Désinstaller.
+1. Paramètres → Applications → **Unitor Win64 Bridge** (éditeur Ten Square Software) → Désinstaller.
 2. Accepte UAC si demandé.
 3. Vérifie :
    - le dossier Program Files a disparu (ou est vide / retiré)
@@ -289,7 +289,7 @@ Dans [`smoke-epic4-public-installer-mt4.md`](smoke-epic4-public-installer-mt4.md
 | 8 | Désinstall retire Auto-Start |
 | 9 | Commandes lab OK depuis l’install |
 
-Ajoute en Notes : date, build (`unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe` / version si connue), et tout écart (SmartScreen, INF refusé, reboot demandé par `pnputil`, etc.).
+Ajoute en Notes : date, build (`unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe` / version si connue), et tout écart (SmartScreen, INF refusé, reboot demandé par `pnputil`, etc.).
 
 **Win11 :** laisse vide ou N/A si tu n’as pas testé aujourd’hui — ce n’est pas bloquant pour clore le claim Win10.
 

@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Smoke Epic 2 — MT4 (Matrix-Control minimum SysEx pass vectors)
 author: Guillaume DUPONT
 created: 2026-08-05
@@ -17,8 +17,8 @@ Transparent SysEx pipe + short burst buffering lives in `docs/tests/checklists/s
 
 **SSOT sources**
 
-- `_bmad-output/specs/spec-unitor-win64-driver/validation-matrix.md` — section **Minimum SysEx pass vectors**
-- `_bmad-output/planning-artifacts/prds/prd-unitor-win64-driver-2026-08-04/matrix-control-sysex-extract.md` — §5 (note: PRD / Story 2.4 / AD-16 elevated **Master dump** to a locked minimum vector; prefer that over the extract “second-tier” footnote)
+- `_bmad-output/specs/spec-unitor-win64-bridge/validation-matrix.md` — section **Minimum SysEx pass vectors**
+- `_bmad-output/planning-artifacts/prds/prd-unitor-win64-bridge-2026-08-04/matrix-control-sysex-extract.md` — §5 (note: PRD / Story 2.4 / AD-16 elevated **Master dump** to a locked minimum vector; prefer that over the extract “second-tier” footnote)
 
 **Numbering:** Always use **validation-matrix IDs** in Result notes and Fail diagnostics (`#1`…`#7`). Story AC lists the six hard gates as enumerated items 1–6; AC item **6** = validation-matrix **#7** (mixed-wire). Optional bank stress is always validation-matrix **#6** (not a hard gate).
 

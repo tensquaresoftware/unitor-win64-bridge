@@ -10,7 +10,7 @@ if(_unitor_binary_dir_name STREQUAL "build")
         "Cursor/VS Code: use CMake preset 'debug' (.vscode/settings.json).")
 endif()
 
-project(unitor-win64-driver
+project(unitor-win64-bridge
     VERSION 0.1.0
     LANGUAGES CXX
 )

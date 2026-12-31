@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Contributor Windows work machine
 author: Guillaume DUPONT
 created: 2026-08-10

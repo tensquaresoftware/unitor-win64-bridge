@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: MIDI Path measurements (index)
 author: Guillaume DUPONT
 created: 2026-08-11

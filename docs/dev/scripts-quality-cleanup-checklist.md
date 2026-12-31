@@ -33,7 +33,7 @@ CHEMIN_CIBLE = XXX
 
 ## Contexte (ne pas rediscuter)
 
-- Projet : unitor-win64-driver.
+- Projet : unitor-win64-bridge.
 - Porte unique C++ + scripts : `python scripts/quality/lint-touched.py`.
 - Seuils scripts (§3.4) : fonction ~70 nloc (core) / ~90 (lab|packaging) ; ≤4 params ; CCN ≤12 (glue ≤14) ; nesting ≤5 ; fichier utile ~700 lignes.
 - Mode touched : exit 1 sur dérive du diff. Mode `--all` : diagnostic dette, exit 0.

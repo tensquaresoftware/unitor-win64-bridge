@@ -1,4 +1,4 @@
-# Passation BMad — unitor-win64-driver (2026-08-04)
+# Passation BMad — unitor-win64-bridge (2026-08-04)
 
 Note opérationnelle pour reprendre sur **MacBook Pro** après la session Windows.  
 Chat Cursor de référence : **BMad — PRD : Pilote MT4**.
@@ -21,14 +21,14 @@ Sur le Mac : `git pull` avant de continuer.
 
 ### Project Brief — **terminé** (`status: ready`)
 
-- `_bmad-output/planning-artifacts/briefs/brief-unitor-win64-driver-2026-08-04/brief.md`
+- `_bmad-output/planning-artifacts/briefs/brief-unitor-win64-bridge-2026-08-04/brief.md`
 - `addendum.md` + `.memlog.md` associés
 
 Décisions produit **verrouillées** (ne pas rouvrir) : Win10/11 x64, usermode WinUSB + C++, virtualMIDI V1, MIT, MT4 validé (`086A:0003`), SysEx + clock obligatoires, multi-DeviceProfile / multi-MT4, façade Ten Square Software, Authenticode fortement recommandé mais pas hard gate, etc.
 
 ### PRD — **draft rédigé, pas finalisé** (`status: draft`)
 
-- `_bmad-output/planning-artifacts/prds/prd-unitor-win64-driver-2026-08-04/prd.md`
+- `_bmad-output/planning-artifacts/prds/prd-unitor-win64-bridge-2026-08-04/prd.md`
 - `addendum.md` + `.memlog.md` associés
 
 Contenu déjà dans le draft :
@@ -60,7 +60,7 @@ L’étape suivante naturelle est **Architecture** (`bmad-architecture`), **apr�
 
 Reprendre le skill **`bmad-prd`** en intent **Update** / enchaîner **Finalize** sur le workspace existant :
 
-`_bmad-output/planning-artifacts/prds/prd-unitor-win64-driver-2026-08-04/`
+`_bmad-output/planning-artifacts/prds/prd-unitor-win64-bridge-2026-08-04/`
 
 Séquence Finalize BMad attendue :
 
@@ -73,7 +73,7 @@ Séquence Finalize BMad attendue :
 
 Prompt de reprise possible sur le Mac :
 
-> Reprends `bmad-prd` en Update/Finalize sur `prd-unitor-win64-driver-2026-08-04`. Ne rouvre pas les décisions verrouillées du brief. Objectif : passer le PRD en `status: final` prêt pour Architecture.
+> Reprends `bmad-prd` en Update/Finalize sur `prd-unitor-win64-bridge-2026-08-04`. Ne rouvre pas les décisions verrouillées du brief. Objectif : passer le PRD en `status: final` prêt pour Architecture.
 
 ### 2. Trancher ou reporter explicitement (open questions du PRD)
 
@@ -108,8 +108,8 @@ En cas de doute de routage : `bmad-help`.
 ## Fichiers clés à ouvrir en premier sur le Mac
 
 1. Ce fichier (passation)
-2. Brief : `_bmad-output/planning-artifacts/briefs/brief-unitor-win64-driver-2026-08-04/brief.md`
-3. PRD draft : `_bmad-output/planning-artifacts/prds/prd-unitor-win64-driver-2026-08-04/prd.md`
+2. Brief : `_bmad-output/planning-artifacts/briefs/brief-unitor-win64-bridge-2026-08-04/brief.md`
+3. PRD draft : `_bmad-output/planning-artifacts/prds/prd-unitor-win64-bridge-2026-08-04/prd.md`
 4. Conventions : `conventions.md`
 5. Kickoff historique : `docs/dev/prompt-demarrage-projet-bmad.md` / `docs/dev/prompt-etude-bmad.md`
 

@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Smoke Epic 1 — MT4 (notes / CC)
 author: Guillaume DUPONT
 created: 2026-08-05
@@ -76,7 +76,7 @@ Ce guide te sert pour **les premiers essais réels** ce soir : brancher le MT4, 
 
 Les correctifs de la revue d’intégration Epic 1 (verrou multi-OUT, timeout USB écriture, etc.) doivent être **sur le PC Windows** avant le build.
 
-1. Copie / sync / pull du dépôt `unitor-win64-driver` sur le PC Windows (la branche / l’état qui contient les patches de ce soir).
+1. Copie / sync / pull du dépôt `unitor-win64-bridge` sur le PC Windows (la branche / l’état qui contient les patches de ce soir).
 2. Ouvre un terminal (Invite de commandes ou PowerShell) à la **racine du dépôt**.
 
 Validation :

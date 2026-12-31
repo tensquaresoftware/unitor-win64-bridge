@@ -1,13 +1,13 @@
-﻿# Unitor MT4 Bridge — Start here
+﻿# Unitor Win64 Bridge — Start here
 
-**Unitor MT4 Bridge** lets an **Emagic MT4** MIDI interface work on **Windows 64-bit**. There is no official Emagic driver for modern Windows (the last one was **32-bit** only).
+**Unitor Win64 Bridge** lets an **Emagic MT4** MIDI interface work on **Windows 64-bit**. There is no official Emagic driver for modern Windows (the last one was **32-bit** only).
 
 This hobby / source-available project (Ten Square Software) ships **two editions** of the same version:
 
 | Your PC | Edition | Effort | Guide |
 |---|---|---|---|
-| **Windows 11** | **Windows MIDI Services** — no virtualMIDI install | Relatively simple | [English](unitor-mt4-bridge-win11-wms-user-guide.md) · [Français](unitor-mt4-bridge-win11-wms-guide-utilisateur.md) |
-| **Windows 10** | **virtualMIDI** — you install Tobias Erichsen’s driver yourself | More technical | [English](unitor-mt4-bridge-win10-virtualmidi-user-guide.md) · [Français](unitor-mt4-bridge-win10-virtualmidi-guide-utilisateur.md) |
+| **Windows 11** | **Windows MIDI Services** — no virtualMIDI install | Relatively simple | [English](unitor-win64-bridge-win11-wms-user-guide.md) · [Français](unitor-win64-bridge-win11-wms-guide-utilisateur.md) |
+| **Windows 10** | **virtualMIDI** — you install Tobias Erichsen’s driver yourself | More technical | [English](unitor-win64-bridge-win10-virtualmidi-user-guide.md) · [Français](unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md) |
 
 **v1** guarantees the **MT4** only (tested and documented). Later support for **AMT8** / **Unitor8** / **Unitor8 mk2** may come in a **v2**, depending on community interest — not promised today.
 
@@ -27,7 +27,7 @@ This hobby / source-available project (Ten Square Software) ships **two editions
 6. Try your first MIDI notes  
 7. Try your first SysEx transfer  
 8. Fix common problems  
-9. Recover when MIDI is stuck (Windows 11 guide — Unitor MT4 Companion; reboot last-resort)  
+9. Recover when MIDI is stuck (Windows 11 guide — Unitor Win64 Companion; reboot last-resort)  
 10. Unplug / replug the MT4  
 11. Know what works and what does not  
 12. Use two MT4 interfaces (if you have a second unit)  

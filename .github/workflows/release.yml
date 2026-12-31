@@ -34,7 +34,7 @@ jobs:
           import re
           from pathlib import Path
           text = Path("CMakeLists.txt").read_text(encoding="utf-8")
-          m = re.search(r"project\s*\(\s*unitor-win64-driver\s+VERSION\s+(\d+\.\d+\.\d+)", text)
+          m = re.search(r"project\s*\(\s*unitor-win64-bridge\s+VERSION\s+(\d+\.\d+\.\d+)", text)
           if not m:
               raise SystemExit("Could not read CMake project VERSION")
           print(m.group(1))
@@ -124,7 +124,7 @@ jobs:
             $createArgs = @(
               'release', 'create', $tag,
               '--repo', $repo,
-              '--title', "Unitor MT4 Bridge $tag",
+              '--title', "Unitor Win64 Bridge $tag",
               '--notes-file', $notes
             )
             if ($isPrerelease) {

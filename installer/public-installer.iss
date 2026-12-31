@@ -1,4 +1,4 @@
-; Unitor MT4 Bridge — Public Installer (Stories 4.1 / 6.2)
+; Unitor Win64 Bridge — Public Installer (Stories 4.1 / 6.2)
 ; Technology: Inno Setup 6 (community EXE). Compile via scripts/packaging/build-public-installer.ps1
 ; Branding: Ten Square Software (AD-19). Guided WinUSB (Zadig) when Setup-alone bind fails — not Zadig-primary UX.
 ; Operator helpers under installer/*.ps1 are not invoked by this script (SSOT = this .iss).
@@ -46,16 +46,16 @@
   #endif
 #endif
 
-#define MyAppName "Unitor MT4 Bridge"
+#define MyAppName "Unitor Win64 Bridge"
 #define MyAppPublisher "Ten Square Software"
 #define MyAppExeName "Bridge.exe"
 #define MyCompanionExeName "Mt4Companion.exe"
 #define MyAppId "{{A7C3E91F-4B2D-4E8A-9F1C-6D5E8A3B2C10}}"
-#define InstallDirName "Ten Square Software\Unitor MT4 Bridge"
+#define InstallDirName "Ten Square Software\Unitor Win64 Bridge"
 #define MyAppPublisherURL "https://github.com/tensquaresoftware/unitor-win64-driver"
 #define MyAppSupportURL "https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md"
 ; Luthier-style product-version-flavor naming for GitHub Release assets.
-#define SetupBaseName "unitor-mt4-bridge-" + MyAppVersion + "-" + FlavorToken + "-setup"
+#define SetupBaseName "unitor-win64-bridge-" + MyAppVersion + "-" + FlavorToken + "-setup"
 #define BridgeSessionParams "--auto-session --midi-backend=" + MidiBackendArg
 #define BridgeRegisterParams "--register-auto-start --midi-backend=" + MidiBackendArg
 
@@ -101,10 +101,10 @@ WelcomeLabel2=This will install [name/ver] on your computer.%n%nIt associates yo
 FinishedLabel=Setup has finished installing [name] on your computer.%n%nAfter the next sign-in (or when you plug in the MT4), virtual MIDI ports should appear without launching the Bridge by hand.%n%nGetting started: https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md
 #else
 WelcomeLabel2=This will install [name/ver] on your computer.%n%nIt associates your Emagic MT4 with WinUSB, installs the Bridge (Windows MIDI Services path), and registers Auto-Start for your user session.%n%nYou do not need virtualMIDI. Windows 11 with Windows MIDI Services is required. An empty MIDI port list is not a successful install.
-FinishedLabel=Setup has finished installing [name] on your computer.%n%nAfter the next sign-in (or when you plug in the MT4), MIDI ports should appear via Windows MIDI Services without launching the Bridge by hand.%n%nUnitor MT4 Companion is in the same Start menu folder if MIDI looks stuck.%n%nGetting started: https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md
+FinishedLabel=Setup has finished installing [name] on your computer.%n%nAfter the next sign-in (or when you plug in the MT4), MIDI ports should appear via Windows MIDI Services without launching the Bridge by hand.%n%nUnitor Win64 Companion is in the same Start menu folder if MIDI looks stuck.%n%nGetting started: https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md
 #endif
-ApplicationsFound=Setup detected that Unitor MT4 Bridge or Unitor MT4 Companion is still running.%n%nContinuing will close them and interrupt any active MIDI session.
-ApplicationsFound2=Setup detected that Unitor MT4 Bridge or Unitor MT4 Companion is still running.%n%nContinuing will close them and interrupt any active MIDI session.
+ApplicationsFound=Setup detected that Unitor Win64 Bridge or Unitor Win64 Companion is still running.%n%nContinuing will close them and interrupt any active MIDI session.
+ApplicationsFound2=Setup detected that Unitor Win64 Bridge or Unitor Win64 Companion is still running.%n%nContinuing will close them and interrupt any active MIDI session.
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription: "Additional icons:"; Flags: unchecked
@@ -125,13 +125,13 @@ Source: "unregister-autostart-user.ps1"; DestDir: "{app}"; Flags: ignoreversion
 [InstallDelete]
 ; Same AppId / Program Files tree: drop leftover Win11 companion files.
 Type: files; Name: "{app}\{#MyCompanionExeName}"
-Type: files; Name: "{group}\Unitor MT4 Companion.lnk"
+Type: files; Name: "{group}\Unitor Win64 Companion.lnk"
 #endif
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Parameters: "{#BridgeSessionParams}"
 #if !RequireVirtualMidi
-Name: "{group}\Unitor MT4 Companion"; Filename: "{app}\{#MyCompanionExeName}"
+Name: "{group}\Unitor Win64 Companion"; Filename: "{app}\{#MyCompanionExeName}"
 #endif
 Name: "{group}\Unregister Auto-Start"; Filename: "{app}\{#MyAppExeName}"; Parameters: "--unregister-auto-start"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Parameters: "{#BridgeSessionParams}"; Tasks: desktopicon
@@ -168,7 +168,7 @@ const
   EmptyPortsNotSuccess =
     'An empty MIDI port list is never a successful install for this project.';
   BridgeRunningWarning =
-    'Unitor MT4 Bridge or Unitor MT4 Companion is currently running.'#13#10#13#10 +
+    'Unitor Win64 Bridge or Unitor Win64 Companion is currently running.'#13#10#13#10 +
     'Continuing will close them and interrupt any active MIDI session.'#13#10#13#10 +
     'Continue with install/upgrade?';
 
@@ -421,7 +421,7 @@ begin
   GCompanionLogonOk := False;
   if not FileExists(ExpandConstant('{app}\{#MyCompanionExeName}')) then
     Exit;
-  WizardForm.StatusLabel.Caption := 'Registering Unitor MT4 Companion for sign-in…';
+  WizardForm.StatusLabel.Caption := 'Registering Unitor Win64 Companion for sign-in…';
   WizardForm.StatusLabel.Update;
   if ExecAsOriginalUser(
       ExpandConstant('{app}\{#MyCompanionExeName}'),
@@ -508,7 +508,7 @@ end;
 
 function CompanionWin11SuccessNote: string;
 begin
-  Result := 'Unitor MT4 Companion is in the Start menu.';
+  Result := 'Unitor Win64 Companion is in the Start menu.';
   if GCompanionLogonOk then
     Result :=
       Result +
@@ -594,14 +594,14 @@ begin
       WizardForm.FinishedHeadingLabel.Caption := 'Installation successful';
       if VirtualMidiGateRequired then
         SuccessBody :=
-          'Unitor MT4 Bridge is installed under Program Files.' + #13#10#13#10 +
+          'Unitor Win64 Bridge is installed under Program Files.' + #13#10#13#10 +
           'virtualMIDI is present; WinUSB association and Auto-Start registration both reported success.' + #13#10 +
           'After sign-in (or when you plug in the MT4), virtual MIDI ports should appear without a manual Bridge launch.' + #13#10#13#10 +
           'Daily use does not require Administrator.' + #13#10#13#10 +
           'Getting started: https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md'
       else
         SuccessBody :=
-          'Unitor MT4 Bridge is installed under Program Files.' + #13#10#13#10 +
+          'Unitor Win64 Bridge is installed under Program Files.' + #13#10#13#10 +
           WmsPathHonesty + #13#10 +
           'WinUSB association and Auto-Start registration both reported success.' + #13#10 +
           'After sign-in (or when you plug in the MT4), MIDI ports should appear via Windows MIDI Services.' + #13#10#13#10 +
@@ -639,7 +639,7 @@ end;
 function UnregisterExitCodePath: string;
 begin
   { Prefer commonappdata so elevated uninstall Code and runascurrentuser helper share one marker. }
-  Result := ExpandConstant('{commonappdata}\Ten Square Software\Unitor MT4 Bridge\last-autostart-unregister.exit');
+  Result := ExpandConstant('{commonappdata}\Ten Square Software\Unitor Win64 Bridge\last-autostart-unregister.exit');
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
@@ -662,7 +662,7 @@ begin
           MsgBox(
             'Auto-Start unregister reported failure (exit ' + IntToStr(ExitCode) + ').' + #13#10 +
             'Bridge files were removed, but Task Scheduler / HKCU Run may still launch a missing binary.' + #13#10 +
-            'Remove any leftover Unitor MT4 Bridge Auto-Start entry manually if it remains.' + #13#10 +
+            'Remove any leftover Unitor Win64 Bridge Auto-Start entry manually if it remains.' + #13#10 +
             'Other Windows user accounts on this PC are not cleared by this uninstall — unregister while signed in as each user.' + #13#10 +
             'Companion Start with Windows on those accounts is not cleared either.' + #13#10 +
             'The MT4 WinUSB association may remain in Driver Store (normal).',
@@ -674,7 +674,7 @@ begin
     begin
       MsgBox(
         'Could not verify Auto-Start unregister (exit marker missing).' + #13#10 +
-        'If Bridge still starts at logon, remove the Unitor MT4 Bridge Auto-Start entry manually.' + #13#10 +
+        'If Bridge still starts at logon, remove the Unitor Win64 Bridge Auto-Start entry manually.' + #13#10 +
         'Other Windows accounts are not cleared by this uninstall.' + #13#10 +
         'Companion Start with Windows on those accounts is not cleared either.' + #13#10 +
         'The MT4 WinUSB association may remain in Driver Store (normal).',

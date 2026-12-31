@@ -7,7 +7,7 @@
 #
 # Usage:
 #   .\installer\register-autostart-user.ps1
-#   .\installer\register-autostart-user.ps1 -BridgePath "C:\Program Files\Ten Square Software\Unitor MT4 Bridge\Bridge.exe"
+#   .\installer\register-autostart-user.ps1 -BridgePath "C:\Program Files\Ten Square Software\Unitor Win64 Bridge\Bridge.exe"
 
 [CmdletBinding()]
 param(
@@ -34,7 +34,7 @@ target the interactive user profile (AD-20 / Story 3.1), not the admin profile.
 
 if (-not $BridgePath)
 {
-    $default = Join-Path ${env:ProgramFiles} "Ten Square Software\Unitor MT4 Bridge\Bridge.exe"
+    $default = Join-Path ${env:ProgramFiles} "Ten Square Software\Unitor Win64 Bridge\Bridge.exe"
     if (Test-Path -LiteralPath $default)
     {
         $BridgePath = $default

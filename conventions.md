@@ -44,7 +44,7 @@ This file defines my personal instructions for the AI coding agent. It guides co
 Do **not** force-translate hardware, protocol, or product terms in French chat:
 
 - **MT4**, **AMT8**, **Unitor8**, **WinUSB**, **virtualMIDI**, **Windows MIDI Services**, **Zadig**, **DAW**, **MIDI**
-- Project/repo name: **unitor-win64-driver**
+- Project/repo name: **unitor-win64-bridge**
 
 Vendor spelling (Tobias Erichsen): the product name is **virtualMIDI** (not `VirtualMIDI`). Keep technical identifiers unchanged: `teVirtualMIDI.dll`, C++ symbols such as `VirtualMidiBackend`.
 

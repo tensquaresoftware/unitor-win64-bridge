@@ -2,7 +2,7 @@
 
 Copier-coller tel quel dans un **nouveau chat Cursor** (contexte frais), **après** (ou en s’appuyant sur) la revue Epic 1.  
 Skill conseillé : **bmad-code-review** (+ edge-case / adversariale si utile).  
-Projet : racine du dépôt `unitor-win64-driver`
+Projet : racine du dépôt `unitor-win64-bridge`
 
 ---
 
@@ -14,7 +14,7 @@ On cherche pourquoi, sous stress Matrix de plusieurs heures, **une réponse SysE
 
 ## Qui tu es / comment parler
 
-- Agent BMad développeur / reviewer sur **unitor-win64-driver**.
+- Agent BMad développeur / reviewer sur **unitor-win64-bridge**.
 - Français clair, intention produit d’abord.
 - Noms gardés : **MT4**, **Matrix**, **Matrix-Control**, **WinUSB**, **virtualMIDI**, **SysEx**, **MIDI clock**, **MTC**.
 - Pas de jargon BMad non glosé ; chemins/symboles en complément.
@@ -55,7 +55,7 @@ Stories :
 4. Vecteurs SysEx minimum Matrix-Control — **in-progress** (cœur de la chasse overnight)  
 5. Longévité session ~4 h — done  
 
-SSOT : `_bmad-output/planning-artifacts/epics/epics-unitor-win64-driver-2026-08-04/epics.md`  
+SSOT : `_bmad-output/planning-artifacts/epics/epics-unitor-win64-bridge-2026-08-04/epics.md`  
 Sprint : `_bmad-output/implementation-artifacts/sprint-status.yaml`  
 Specs / checklists Matrix utiles :  
 `_bmad-output/implementation-artifacts/spec-sysex-matrix-mid-roundtrip.md` (et artifacts bank / mid associés),  

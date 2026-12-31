@@ -2,7 +2,7 @@
 
 Copier-coller tel quel dans un **nouveau chat Cursor** (contexte frais), **après** (ou en s’appuyant sur) les revues Epic 1 et Epic 2.  
 Skill conseillé : **bmad-code-review** (+ edge-case / adversariale si utile).  
-Projet : racine du dépôt `unitor-win64-driver`
+Projet : racine du dépôt `unitor-win64-bridge`
 
 ---
 
@@ -14,7 +14,7 @@ On cherche les failles **entre** les quatre stories d’Epic 3 — démarrage au
 
 ## Qui tu es / comment parler
 
-- Agent BMad développeur / reviewer sur **unitor-win64-driver**.
+- Agent BMad développeur / reviewer sur **unitor-win64-bridge**.
 - Français clair, intention produit d’abord (ce que ça change pour l’utilisateur MIDI / studio).
 - Noms gardés : **MT4**, **WinUSB**, **virtualMIDI**, **MIDI**, **MIDI-OX**, **DAW**, **SysEx**, **Bridge**.
 - Pas de jargon BMad non glosé ; chemins/symboles en complément.
@@ -59,7 +59,7 @@ Stories (toutes **done**) :
 3. Multi-client DAW + MIDI-OX — done  
 4. Deux MT4, noms stables et distincts — done  
 
-SSOT : `_bmad-output/planning-artifacts/epics/epics-unitor-win64-driver-2026-08-04/epics.md`  
+SSOT : `_bmad-output/planning-artifacts/epics/epics-unitor-win64-bridge-2026-08-04/epics.md`  
 Sprint : `_bmad-output/implementation-artifacts/sprint-status.yaml`  
 Stories : `_bmad-output/implementation-artifacts/3-1-*.md` … `3-4-*.md`  
 Différé : `_bmad-output/implementation-artifacts/deferred-work.md`  

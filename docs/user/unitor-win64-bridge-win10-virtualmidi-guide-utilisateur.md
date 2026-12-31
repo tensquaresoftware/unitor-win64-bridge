@@ -1,7 +1,7 @@
 ﻿---
 organization: Ten Square Software
-project: unitor-win64-driver
-title: Unitor MT4 Bridge — Guide utilisateur Windows 10
+project: unitor-win64-bridge
+title: Unitor Win64 Bridge — Guide utilisateur Windows 10
 author: Guillaume DUPONT
 created: 2026-08-21
 updated: 2026-12-21
@@ -9,9 +9,9 @@ version: "1.1"
 product_version: "0.1.0"
 ---
 
-# Unitor MT4 Bridge — Windows 10
+# Unitor Win64 Bridge — Windows 10
 
-**Unitor MT4 Bridge** permet d’utiliser une interface MIDI **Emagic MT4** sous **Windows 64 bits**. Suite au rachat de la société Emagic par Apple en juillet 2002, aucun pilote officiel n’est disponible pour un fonctionnement sous Windows moderne 64 bits (Windows 10/11). Le dernier pilote Windows fourni par Emagic ne prenait en charge que les systèmes **32 bits** (Windows 98 / 2000 / XP).
+**Unitor Win64 Bridge** permet d’utiliser une interface MIDI **Emagic MT4** sous **Windows 64 bits**. Suite au rachat de la société Emagic par Apple en juillet 2002, aucun pilote officiel n’est disponible pour un fonctionnement sous Windows moderne 64 bits (Windows 10/11). Le dernier pilote Windows fourni par Emagic ne prenait en charge que les systèmes **32 bits** (Windows 98 / 2000 / XP).
 
 Ce projet source-available (Ten Square Software) est un effort **hobby** communautaire : sources publiques sur GitHub, **pas** de certificat de signature payant, et **pas** de promesse que l’installation seule réussit toujours sur un PC tout neuf.
 
@@ -31,7 +31,7 @@ Ce guide Windows 10 s’adresse à ceux qui restent sous Windows 10 (ou qui choi
 
 virtualMIDI **n’est jamais** redistribué avec le Bridge (pour des questions de droits & licence). Vous le téléchargez et l’installez vous-même depuis le site internet de Tobias Erichsen (voir ci-dessous).
 
-Vous souhaitez installer et utiliser le bridge sous Windows 11 ? Ouvrez le [guide Windows 11](unitor-mt4-bridge-win11-wms-guide-utilisateur.md). English: [`unitor-mt4-bridge-win10-virtualmidi-user-guide.md`](unitor-mt4-bridge-win10-virtualmidi-user-guide.md). Choix : [`README.md`](README.md).
+Vous souhaitez installer et utiliser le bridge sous Windows 11 ? Ouvrez le [guide Windows 11](unitor-win64-bridge-win11-wms-guide-utilisateur.md). English: [`unitor-win64-bridge-win10-virtualmidi-user-guide.md`](unitor-win64-bridge-win10-virtualmidi-user-guide.md). Choix : [`README.md`](README.md).
 
 ## Sommaire
 
@@ -78,11 +78,11 @@ Sans la DLL, l’installateur du Bridge **échoue clairement**. Si votre DAW ne 
 
 # Installer le Bridge
 
-Le fichier téléchargé ressemble à : `unitor-mt4-bridge-{version}-win10-virtualmidi-setup.exe` (page **Releases** de GitHub).
+Le fichier téléchargé ressemble à : `unitor-win64-bridge-{version}-win10-virtualmidi-setup.exe` (page **Releases** de GitHub).
 
 1. Branchez la **MT4** avant ou pendant l’installation — l’assistant **ne s’arrête pas** pour vous le demander.
 2. Lancez le programme d’installation téléchargé.
-3. Acceptez le dossier sous Program Files (`Ten Square Software\Unitor MT4 Bridge`).
+3. Acceptez le dossier sous Program Files (`Ten Square Software\Unitor Win64 Bridge`).
 4. Autorisez Administrateur **une fois**.
 5. Attendez le succès — ou l’échec si un contrôle a manqué.
 
@@ -111,9 +111,9 @@ Ne désactivez pas SmartScreen globalement. Sur un PC géré, **Exécuter quand 
 
 # Utiliser le démarrage automatique
 
-Après l’installation, **Unitor MT4 Bridge** se lance tout seul quand vous ouvrez votre session Windows. Ce n’est **pas** un service Windows qui tourne en arrière-plan pour tout le monde : c’est un programme lié **à votre compte utilisateur**.
+Après l’installation, **Unitor Win64 Bridge** se lance tout seul quand vous ouvrez votre session Windows. Ce n’est **pas** un service Windows qui tourne en arrière-plan pour tout le monde : c’est un programme lié **à votre compte utilisateur**.
 
-Une fois connecté (ou après avoir branché la MT4), Windows devrait proposer les ports **`MT4 In 1`**, **`MT4 In 2`**, **`MT4 Out 1`** … **`MT4 Out 4`**. Vous pouvez aussi lancer **Unitor MT4 Bridge** à la main depuis le menu Démarrer.
+Une fois connecté (ou après avoir branché la MT4), Windows devrait proposer les ports **`MT4 In 1`**, **`MT4 In 2`**, **`MT4 Out 1`** … **`MT4 Out 4`**. Vous pouvez aussi lancer **Unitor Win64 Bridge** à la main depuis le menu Démarrer.
 
 Pour **désactiver** le démarrage automatique : dans le menu Démarrer, ouvrez le dossier du Bridge et choisissez **Unregister Auto-Start**. La désinstallation retire aussi le démarrage automatique, mais seulement pour l’utilisateur Windows qui désinstalle. Sur un autre compte qui avait encore Auto-Start, connectez-vous avec ce compte et choisissez **Unregister Auto-Start** (ou lancez `Bridge.exe --unregister-auto-start`).
 
@@ -213,7 +213,7 @@ Quand l’installateur n’a pas pu associer la MT4 à WinUSB (fréquent sur un 
 ### Ensuite
 
 1. Relancez l’installateur du Bridge s’il avait annulé.
-2. Lancez **Unitor MT4 Bridge**.
+2. Lancez **Unitor Win64 Bridge**.
 3. Vérifiez que votre DAW propose bien les ports `MT4 In` / `MT4 Out`, et que `teVirtualMIDI.dll` est toujours présent.
 
 Si plusieurs lignes affichent `086A` / `0003`, arrêtez-vous : une seule interface doit être associée (celle avec le numéro d’interface `02` / **MI_02** s’il est visible).
@@ -258,7 +258,7 @@ Voir [license-and-backends.md](../dev/license-and-backends.md).
 | Terme | Nom complet | Sens simple |
 |---|---|---|
 | **MT4** | Emagic MT4 | Interface MIDI à quatre ports ciblée par cette v1 |
-| **Bridge** | Unitor MT4 Bridge | Programme Windows qui relie la MT4 à votre DAW |
+| **Bridge** | Unitor Win64 Bridge | Programme Windows qui relie la MT4 à votre DAW |
 | **DAW** | Station de travail audio | Votre logiciel de musique habituel (Ableton Live, Cubase, Reaper, Bitwig, …) |
 | **virtualMIDI** | Pilote MIDI Tobias Erichsen | Crée des ports virtuels pour le DAW — **vous** l’installez ; ce projet ne le livre jamais |
 | **teVirtualMIDI.dll** | Bibliothèque système virtualMIDI | Fichier sous `System32` qui prouve que le pilote est installé |

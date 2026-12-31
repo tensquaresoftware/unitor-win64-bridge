@@ -1,7 +1,7 @@
 ﻿---
 organization: Ten Square Software
-project: unitor-win64-driver
-title: Unitor MT4 Bridge — Windows 11 user guide
+project: unitor-win64-bridge
+title: Unitor Win64 Bridge — Windows 11 user guide
 author: Guillaume DUPONT
 created: 2026-08-21
 updated: 2026-12-21
@@ -9,9 +9,9 @@ version: "1.3"
 product_version: "0.1.0"
 ---
 
-# Unitor MT4 Bridge — Windows 11
+# Unitor Win64 Bridge — Windows 11
 
-**Unitor MT4 Bridge** lets you use an **Emagic MT4** MIDI interface on **Windows 64-bit**. After Apple acquired Emagic in July 2002, no official driver remained for modern 64-bit Windows (Windows 10/11). The last Windows driver Emagic shipped only supported **32-bit** systems (Windows 98 / 2000 / XP).
+**Unitor Win64 Bridge** lets you use an **Emagic MT4** MIDI interface on **Windows 64-bit**. After Apple acquired Emagic in July 2002, no official driver remained for modern 64-bit Windows (Windows 10/11). The last Windows driver Emagic shipped only supported **32-bit** systems (Windows 98 / 2000 / XP).
 
 This source-available project (Ten Square Software) is a community **hobby** effort: public sources on GitHub, **no** paid code-signing certificate, and **no** promise that installation alone always succeeds on every brand-new PC.
 
@@ -29,7 +29,7 @@ This source-available project (Ten Square Software) is a community **hobby** eff
 
 This Windows 11 edition is usually the simplest if your PC supports it. virtualMIDI is **never** redistributed with the Bridge (rights & licence). The Windows 10 guide explains why and how (see that guide for the download).
 
-Want to install and use the Bridge on Windows 10? Open the [Windows 10 guide](unitor-mt4-bridge-win10-virtualmidi-user-guide.md). French: [`unitor-mt4-bridge-win11-wms-guide-utilisateur.md`](unitor-mt4-bridge-win11-wms-guide-utilisateur.md). Choice page: [`README.md`](README.md).
+Want to install and use the Bridge on Windows 10? Open the [Windows 10 guide](unitor-win64-bridge-win10-virtualmidi-user-guide.md). French: [`unitor-win64-bridge-win11-wms-guide-utilisateur.md`](unitor-win64-bridge-win11-wms-guide-utilisateur.md). Choice page: [`README.md`](README.md).
 
 ## Contents
 
@@ -65,13 +65,13 @@ For everyday checks, open **your usual music software** (your DAW) — for examp
 
 # Install the Bridge
 
-Download name looks like: `unitor-mt4-bridge-{version}-win11-wms-setup.exe` (from this project’s GitHub **Releases** page — not a random mirror).
+Download name looks like: `unitor-win64-bridge-{version}-win11-wms-setup.exe` (from this project’s GitHub **Releases** page — not a random mirror).
 
 1. Plug in the **MT4** (power + USB) **before** or while running the installer — the wizard does **not** pause to ask you to plug it in.
 2. Run the installer you downloaded.
 3. Accept the suggested folder, usually:
 
-   `C:\Program Files\Ten Square Software\Unitor MT4 Bridge\`
+   `C:\Program Files\Ten Square Software\Unitor Win64 Bridge\`
 
 4. Allow the Administrator prompt **once** (Program Files and USB association).
 5. Wait for a clear success message — or an incomplete install if a check failed (that is **not** a successful install).
@@ -103,13 +103,13 @@ Do **not** turn SmartScreen off globally or run copies from untrusted mirrors. O
 
 # Use automatic start
 
-After installation, **Unitor MT4 Bridge** starts on its own when you sign in to Windows. It is **not** a Windows service running in the background for every account: it is a program tied to **your user session**.
+After installation, **Unitor Win64 Bridge** starts on its own when you sign in to Windows. It is **not** a Windows service running in the background for every account: it is a program tied to **your user session**.
 
-Once you are signed in (or after you plug in the MT4), Windows should show ports **`MT4 In 1`**, **`MT4 In 2`**, **`MT4 Out 1`** … **`MT4 Out 4`**. You can also start **Unitor MT4 Bridge** by hand from the Start menu. The same Start menu folder includes **Unitor MT4 Companion**, which shows whether the session is OK and lets you recover without a terminal. After sign-in, the companion sits as an icon next to the clock (the window stays hidden until you click the icon). Uncheck **Start with Windows** in the companion if you only want it from the Start menu. That checkbox does not turn the Bridge Auto-Start on or off.
+Once you are signed in (or after you plug in the MT4), Windows should show ports **`MT4 In 1`**, **`MT4 In 2`**, **`MT4 Out 1`** … **`MT4 Out 4`**. You can also start **Unitor Win64 Bridge** by hand from the Start menu. The same Start menu folder includes **Unitor Win64 Companion**, which shows whether the session is OK and lets you recover without a terminal. After sign-in, the companion sits as an icon next to the clock (the window stays hidden until you click the icon). Uncheck **Start with Windows** in the companion if you only want it from the Start menu. That checkbox does not turn the Bridge Auto-Start on or off.
 
 To **turn off** automatic start: open the Bridge folder in the Start menu and choose **Unregister Auto-Start**. That does **not** stop Companion **Start with Windows**. Uncheck **Start with Windows** in Companion (or run `Mt4Companion.exe --unregister-logon`) if you want the clock icon gone too.
 
-Uninstalling also removes automatic start, but only for the Windows user who runs the uninstall. On another Windows account that still had Auto-Start, sign in as that user and choose **Unregister Auto-Start** (or run `Bridge.exe --unregister-auto-start`) before you expect logon to stay quiet. The same is true for Companion: uninstall clears **Start with Windows** only for the user who uninstalls. On another account, uncheck **Start with Windows** in Companion **before** uninstall. After uninstall, that other account can still try to launch a removed Companion at sign-in — sign in as that user and turn off **Unitor MT4 Companion** under Settings → Apps → Startup (or delete the `UnitorMt4Companion` value in HKCU Run).
+Uninstalling also removes automatic start, but only for the Windows user who runs the uninstall. On another Windows account that still had Auto-Start, sign in as that user and choose **Unregister Auto-Start** (or run `Bridge.exe --unregister-auto-start`) before you expect logon to stay quiet. The same is true for Companion: uninstall clears **Start with Windows** only for the user who uninstalls. On another account, uncheck **Start with Windows** in Companion **before** uninstall. After uninstall, that other account can still try to launch a removed Companion at sign-in — sign in as that user and turn off **Unitor Win64 Companion** under Settings → Apps → Startup (or delete the `UnitorMt4Companion` value in HKCU Run).
 
 WinUSB association may leave **Driver Store** leftovers after uninstall until an administrator removes them with `pnputil` — that is a Windows residual, not a Bridge “ghost” MIDI port by itself.
 
@@ -133,7 +133,7 @@ If the orange **USB** light stays off while the cable is plugged in, check power
 | Inputs | `MT4 In 1`, `MT4 In 2` |
 | Outputs | `MT4 Out 1` … `MT4 Out 4` |
 
-1. Confirm [Install the Bridge](#install-the-bridge) and [Use automatic start](#use-automatic-start) (or launch **Unitor MT4 Bridge** once).
+1. Confirm [Install the Bridge](#install-the-bridge) and [Use automatic start](#use-automatic-start) (or launch **Unitor Win64 Bridge** once).
 2. Plug in the MT4.
 3. Open **your usual DAW**.
 4. Enable at least **`MT4 In 1`** and **`MT4 Out 1`**.
@@ -171,13 +171,13 @@ If you **unplug the MT4 in the middle** of a dump/restore: plug it back in, resc
 
 If the installer refuses to start, or ports stay empty after what looked like a good day:
 
-1. Close your DAW and quit **Unitor MT4 Bridge**.
+1. Close your DAW and quit **Unitor Win64 Bridge**.
 2. **Reboot** the PC.
 3. After sign-in, open **Settings → Windows Update** and install pending updates (Windows MIDI Services often arrives with OS updates).
 4. If Microsoft shows an optional **Windows MIDI Services** / MIDI enablement step on your build, follow that screen — **no** PowerShell Admin is required for this musician edition.
 5. Run the Windows 11 installer again, or launch the Bridge once and rescan MIDI in the DAW.
 
-Still on Windows 10 hardware? Use the [Windows 10 guide](unitor-mt4-bridge-win10-virtualmidi-user-guide.md) instead.
+Still on Windows 10 hardware? Use the [Windows 10 guide](unitor-win64-bridge-win10-virtualmidi-user-guide.md) instead.
 
 ## Associate the MT4 with WinUSB
 
@@ -206,7 +206,7 @@ The installer reports that it could not associate the MT4 with WinUSB; install i
 ### Afterwards
 
 1. Re-run the Bridge installer if it rolled back.
-2. Launch **Unitor MT4 Bridge** (automatic start or Start menu).
+2. Launch **Unitor Win64 Bridge** (automatic start or Start menu).
 3. Confirm your DAW lists `MT4 In` / `MT4 Out` ports.
 
 If several lines show `086A` / `0003`, stop: associate only one interface (the one with interface number `02` / **MI_02** if visible).
@@ -226,23 +226,23 @@ Send controllers or notes first for **Computer Mode**, then retry SysEx.
 
 # Recover when MIDI is stuck
 
-If MIDI looks stuck after you stop the Bridge or after a messy quit, start with **Unitor MT4 Companion** from the Start menu (next to **Unitor MT4 Bridge**), or click its icon next to the clock if it already started with Windows. It opens a small window and sits as an icon next to the clock (notification area). Closing the window hides it there; right-click the icon → **Exit** to quit. The window shows Bridge session (OK / Failed / Incomplete), Windows MIDI Services (OK / Not responding / Unknown), MT4 MIDI inputs and outputs, MT4 USB, and a **Companion:** line for what it is doing. **Start with Windows** (checked by default) launches the icon at sign-in without opening the window.
+If MIDI looks stuck after you stop the Bridge or after a messy quit, start with **Unitor Win64 Companion** from the Start menu (next to **Unitor Win64 Bridge**), or click its icon next to the clock if it already started with Windows. It opens a small window and sits as an icon next to the clock (notification area). Closing the window hides it there; right-click the icon → **Exit** to quit. The window shows Bridge session (OK / Failed / Incomplete), Windows MIDI Services (OK / Not responding / Unknown), MT4 MIDI inputs and outputs, MT4 USB, and a **Companion:** line for what it is doing. **Start with Windows** (checked by default) launches the icon at sign-in without opening the window.
 
 Recover **without** PowerShell and **without** an Administrator terminal:
 
 1. Close your DAW (and other MIDI apps) if you are about to repair Windows MIDI.
-2. Open **Unitor MT4 Companion**.
+2. Open **Unitor Win64 Companion**.
 3. Use **Restart Bridge Session** to stop the Bridge, then start **one** Windows MIDI Services session.
 4. If Windows MIDI is stuck, use **Repair Windows MIDI Service**. Windows may ask for permission. If you cancel, repair does not run and the companion stays without Administrator rights.
 5. If the companion says the MT4 USB cable is **not seen**, unplug and replug the MT4, then rescan MIDI in your DAW. That is not a reboot. While the Bridge is running, the companion treats USB as connected (it cannot probe the cable then). If you unplugged the MT4 while the Bridge was still up, use **Restart Bridge Session** — do not wait for “not seen”.
 
-**Last resort:** reboot the PC only if the companion cannot recover. After sign-in, open **Unitor MT4 Companion** and use **Restart Bridge Session** or **Repair Windows MIDI Service** if needed (or rely on automatic start), then open the DAW.
+**Last resort:** reboot the PC only if the companion cannot recover. After sign-in, open **Unitor Win64 Companion** and use **Restart Bridge Session** or **Repair Windows MIDI Service** if needed (or rely on automatic start), then open the DAW.
 
 # Unplug and replug the MT4
 
 1. Unplug: that interface’s ports disappear.
 2. Plug back in: the Bridge recreates the ports.
-3. If needed, rescan MIDI in your software, or use **Unitor MT4 Companion** → **Restart Bridge Session**, then rescan.
+3. If needed, rescan MIDI in your software, or use **Unitor Win64 Companion** → **Restart Bridge Session**, then rescan.
 4. When the cable is missing, the companion shows that unplug/replug + DAW rescan message in the window.
 
 **OK recovery:** host MIDI rescan and/or a supervised Bridge restart (including **Restart Bridge Session** in the companion).  
@@ -286,7 +286,7 @@ Deeper licence notes for contributors: [license-and-backends.md](../dev/license-
 | Term | Full name | Plain meaning |
 |---|---|---|
 | **MT4** | Emagic MT4 | Four-port MIDI interface this v1 Bridge targets |
-| **Bridge** | Unitor MT4 Bridge | The Windows program that connects the MT4 to your DAW |
+| **Bridge** | Unitor Win64 Bridge | The Windows program that connects the MT4 to your DAW |
 | **DAW** | Digital Audio Workstation | Your usual music software (Ableton Live, Cubase, Reaper, Bitwig, …) |
 | **Windows MIDI Services** | Microsoft MIDI stack on Windows 11 | Built-in way this edition creates the `MT4 In` / `MT4 Out` ports — **no** virtualMIDI install |
 | **WinUSB** | Windows USB user-mode driver | How Windows talks to the MT4 over USB once associated |

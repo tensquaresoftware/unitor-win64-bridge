@@ -103,8 +103,8 @@ function Get-VersionFromCMakeLists
         return $null
     }
     $text = Get-Content -LiteralPath $cmake -Raw
-    # SSOT: project(unitor-win64-driver VERSION x.y.z ...)
-    if ($text -match 'project\s*\(\s*unitor-win64-driver\s+VERSION\s+(\d+\.\d+\.\d+)')
+    # SSOT: project(unitor-win64-bridge VERSION x.y.z ...)
+    if ($text -match 'project\s*\(\s*unitor-win64-bridge\s+VERSION\s+(\d+\.\d+\.\d+)')
     {
         return $Matches[1]
     }
@@ -289,7 +289,7 @@ $builtSetups = @()
 foreach ($flavorName in $flavorsToBuild)
 {
     $defs = Get-FlavorDefines -FlavorName $flavorName
-    $setupName = "unitor-mt4-bridge-$AppVersion-$($defs.FlavorToken)-setup.exe"
+    $setupName = "unitor-win64-bridge-$AppVersion-$($defs.FlavorToken)-setup.exe"
     $setupPath = Join-Path $outDir $setupName
 
     Write-Host "Compiling Public Installer ($flavorName)"

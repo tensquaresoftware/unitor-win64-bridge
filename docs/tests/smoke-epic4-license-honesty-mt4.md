@@ -1,6 +1,6 @@
 ---
 organization: Ten Square Software
-project: unitor-win64-driver
+project: unitor-win64-bridge
 title: Smoke Epic 4.3 — Technical docs and three-way license honesty
 author: Guillaume DUPONT
 created: 2026-08-10
