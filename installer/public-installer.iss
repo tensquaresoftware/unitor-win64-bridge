@@ -52,8 +52,8 @@
 #define MyCompanionExeName "Mt4Companion.exe"
 #define MyAppId "{{A7C3E91F-4B2D-4E8A-9F1C-6D5E8A3B2C10}}"
 #define InstallDirName "Ten Square Software\Unitor Win64 Bridge"
-#define MyAppPublisherURL "https://github.com/tensquaresoftware/unitor-win64-driver"
-#define MyAppSupportURL "https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md"
+#define MyAppPublisherURL "https://github.com/tensquaresoftware/unitor-win64-bridge"
+#define MyAppSupportURL "https://github.com/tensquaresoftware/unitor-win64-bridge/blob/main/docs/user/README.md"
 ; Luthier-style product-version-flavor naming for GitHub Release assets.
 #define SetupBaseName "unitor-win64-bridge-" + MyAppVersion + "-" + FlavorToken + "-setup"
 #define BridgeSessionParams "--auto-session --midi-backend=" + MidiBackendArg
@@ -98,10 +98,10 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Messages]
 #if RequireVirtualMidi
 WelcomeLabel2=This will install [name/ver] on your computer.%n%nIt associates your Emagic MT4 with WinUSB, installs the Bridge, and registers Auto-Start for your user session.%n%nYou need the virtualMIDI driver already installed (for example via loopMIDI or rtpMIDI). This project never embeds teVirtualMIDI.dll or a virtualMIDI MSI.
-FinishedLabel=Setup has finished installing [name] on your computer.%n%nAfter the next sign-in (or when you plug in the MT4), virtual MIDI ports should appear without launching the Bridge by hand.%n%nGetting started: https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md
+FinishedLabel=Setup has finished installing [name] on your computer.%n%nAfter the next sign-in (or when you plug in the MT4), virtual MIDI ports should appear without launching the Bridge by hand.%n%nGetting started: https://github.com/tensquaresoftware/unitor-win64-bridge/blob/main/docs/user/README.md
 #else
 WelcomeLabel2=This will install [name/ver] on your computer.%n%nIt associates your Emagic MT4 with WinUSB, installs the Bridge (Windows MIDI Services path), and registers Auto-Start for your user session.%n%nYou do not need virtualMIDI. Windows 11 with Windows MIDI Services is required. An empty MIDI port list is not a successful install.
-FinishedLabel=Setup has finished installing [name] on your computer.%n%nAfter the next sign-in (or when you plug in the MT4), MIDI ports should appear via Windows MIDI Services without launching the Bridge by hand.%n%nUnitor Win64 Companion is in the same Start menu folder if MIDI looks stuck.%n%nGetting started: https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md
+FinishedLabel=Setup has finished installing [name] on your computer.%n%nAfter the next sign-in (or when you plug in the MT4), MIDI ports should appear via Windows MIDI Services without launching the Bridge by hand.%n%nUnitor Win64 Companion is in the same Start menu folder if MIDI looks stuck.%n%nGetting started: https://github.com/tensquaresoftware/unitor-win64-bridge/blob/main/docs/user/README.md
 #endif
 ApplicationsFound=Setup detected that Unitor Win64 Bridge or Unitor Win64 Companion is still running.%n%nContinuing will close them and interrupt any active MIDI session.
 ApplicationsFound2=Setup detected that Unitor Win64 Bridge or Unitor Win64 Companion is still running.%n%nContinuing will close them and interrupt any active MIDI session.
@@ -598,7 +598,7 @@ begin
           'virtualMIDI is present; WinUSB association and Auto-Start registration both reported success.' + #13#10 +
           'After sign-in (or when you plug in the MT4), virtual MIDI ports should appear without a manual Bridge launch.' + #13#10#13#10 +
           'Daily use does not require Administrator.' + #13#10#13#10 +
-          'Getting started: https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md'
+          'Getting started: https://github.com/tensquaresoftware/unitor-win64-bridge/blob/main/docs/user/README.md'
       else
         SuccessBody :=
           'Unitor Win64 Bridge is installed under Program Files.' + #13#10#13#10 +
@@ -608,7 +608,7 @@ begin
           CompanionWin11SuccessNote + #13#10#13#10 +
           EmptyPortsNotSuccess + #13#10#13#10 +
           'Daily use does not require Administrator.' + #13#10#13#10 +
-          'Getting started: https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md';
+          'Getting started: https://github.com/tensquaresoftware/unitor-win64-bridge/blob/main/docs/user/README.md';
       if GRebootRecommended then
         SuccessBody := SuccessBody + #13#10#13#10 +
           'Windows reported that a reboot is recommended to finish driver installation. Reboot before relying on WinUSB.';

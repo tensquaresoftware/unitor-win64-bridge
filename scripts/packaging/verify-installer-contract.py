@@ -11,7 +11,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 GUID = "{aa209017-cf8a-49ad-a0e7-701187ff7e05}"
 HWID = r"USB\VID_086A&PID_0003&MI_02"
-PUBLISHER_URL = "https://github.com/tensquaresoftware/unitor-win64-driver"
+PUBLISHER_URL = "https://github.com/tensquaresoftware/unitor-win64-bridge"
 
 # Shared needles present for both flavors (source always contains these).
 ISS_SHARED_NEEDLES: tuple[tuple[str, str], ...] = (

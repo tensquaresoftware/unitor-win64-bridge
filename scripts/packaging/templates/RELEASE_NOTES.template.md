@@ -25,7 +25,7 @@ Also attached: `unitor-win64-bridge-{{VERSION}}-docs.zip` (four manuals + README
 
 ### Before you install
 
-1. Pick your Windows edition in ~20 seconds: [docs/user/README.md](https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/user/README.md)
+1. Pick your Windows edition in ~20 seconds: [docs/user/README.md](https://github.com/tensquaresoftware/unitor-win64-bridge/blob/main/docs/user/README.md)
 2. Expect SmartScreen on unsigned builds — **More info → Run anyway** / **Exécuter quand même** (no Authenticode cert; OQ-3)
 3. Clean PCs often need **guided WinUSB** (Zadig) when installer-alone association fails
 4. Windows 10 edition: install virtualMIDI yourself first and confirm `teVirtualMIDI.dll` in System32
@@ -36,4 +36,4 @@ Also attached: `unitor-win64-bridge-{{VERSION}}-docs.zip` (four manuals + README
 - **virtualMIDI** = proprietary, separate; Windows 10 edition = user self-install only (OQ-1 — no redistribution clearance)
 - **Windows MIDI Services** = Windows 11 simpler edition backend
 
-See [license-and-backends.md](https://github.com/tensquaresoftware/unitor-win64-driver/blob/main/docs/dev/license-and-backends.md).
+See [license-and-backends.md](https://github.com/tensquaresoftware/unitor-win64-bridge/blob/main/docs/dev/license-and-backends.md).

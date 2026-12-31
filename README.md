@@ -172,7 +172,7 @@ The public product name is **Unitor Win64 Bridge**. The repository slug is **uni
 - **Win64** states the Windows 64-bit platform that musicians search for, after the last official Emagic package stopped at 32-bit Windows.
 - **Bridge** describes the usermode program: Microsoft **WinUSB** talks to the device, and this software exposes virtual MIDI ports to the DAW.
 
-Until the GitHub repository itself is renamed, clone and release URLs still use `tensquaresoftware/unitor-win64-driver`. Musician docs keep the word **driver** in the first paragraph, because that is the search term for the missing 64-bit package.
+Clone and release URLs use `tensquaresoftware/unitor-win64-bridge`. Musician docs keep the word **driver** in the first paragraph, because that is the search term for the missing 64-bit package.
 
 Emagic, Unitor, AMT, MT4, and related names remain trademarks of their respective owners. They appear here only for descriptive / interoperability purposes.
 
