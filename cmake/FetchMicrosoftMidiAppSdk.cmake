@@ -121,6 +121,14 @@ function(unitor_setup_microsoft_midi_app_sdk target_name)
     target_compile_definitions(${target_name} PRIVATE
         UNITOR_HAS_WMS_MIDI_BACKEND=1
     )
+    if(MSVC)
+        # 2026-12-31: MSVC 19.51 treats WMS/C++/WinRT experimental coroutine
+        # headers as STL1011. Microsoft's escape hatch keeps C++17 WMS builds
+        # working on Visual Studio 2026 until the SDK projection moves on.
+        target_compile_definitions(${target_name} PRIVATE
+            _SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
+        )
+    endif()
     target_link_libraries(${target_name} PRIVATE
         runtimeobject
         windowsapp
