@@ -17,8 +17,9 @@ Ce projet source-available (Ten Square Software) est un effort #strong[hobby] co
 
 - La #strong[MT4] fonctionne maintenant : c’est le modèle testé et documenté.
 - La prise en charge de l’#strong[AMT8] est prévue bientôt.
-- #strong[Unitor8] et #strong[Unitor8 mk2] restent possibles plus tard.
-- Cette version ne présente #strong[pas] encore l’AMT8 ni l’Unitor8 comme pris en charge.
+- L’#strong[Unitor8] d’origine n’a pas d’USB : ce Bridge ne peut pas l’utiliser.
+- L’#strong[Unitor8 mk2] reste possible plus tard : c’est le modèle USB.
+- Cette version ne présente #strong[pas] encore l’AMT8 ni l’Unitor8 mk2 comme pris en charge.
 
 == Deux éditions du Bridge
 <deux-editions-du-bridge>
@@ -123,7 +124,7 @@ Le même dossier du menu Démarrer contient #strong[Unitor Win64 Companion]. Apr
 
 Pour #strong[désactiver] le démarrage automatique : dans le menu Démarrer, ouvrez le dossier du Bridge et choisissez #strong[Unregister Auto-Start]. Cela #strong[ne] coupe #strong[pas] #strong[Start with Windows] du Companion.
 
-La désinstallation retire le démarrage automatique #strong[seulement] pour l’utilisateur Windows qui désinstalle. Sur un autre compte, connectez-vous et choisissez #strong[Unregister Auto-Start] (ou lancez `Bridge.exe --unregister-auto-start`). Pour le Companion, décochez #strong[Start with Windows] #strong[avant] de désinstaller, ou après coup dans Paramètres → Applications → Démarrage.
+La désinstallation retire le démarrage automatique #strong[seulement] pour l’utilisateur Windows qui désinstalle. Sur un autre compte, connectez-vous et choisissez #strong[Unregister Auto-Start] (ou lancez `Bridge.exe --unregister-auto-start`). Pour le Companion, décochez #strong[Start with Windows] #strong[avant] de désinstaller. Après désinstallation, cet autre compte peut encore essayer de lancer un Companion déjà retiré à la connexion — désactivez #strong[Unitor Win64 Companion] dans Paramètres → Applications → Démarrage.
 
 L’association WinUSB peut laisser des restes dans le #strong[Driver Store] après désinstallation. C’est un résidu Windows, pas un « fantôme » de ports MIDI du Bridge.
 
@@ -321,7 +322,7 @@ Un redémarrage Windows #strong[n’est pas] le correctif d’un simple débranc
     [2 entrées / 4 sorties `MT4 In` / `MT4 Out`], [Certificat Authenticode / SmartScreen silencieux],
     [Notes, contrôleurs, horloge / transport, MTC, SysEx], [Promettre Windows 10 sur cette édition],
     [Démarrage automatique sans Admin quotidien], [Patch mode, LTC/VITC, Fast Mode / AMT, cascade Emagic],
-    [Débranchement / rebranchement avec rescan], [AMT8 ou Unitor8 présentés comme pris en charge dès aujourd’hui],
+    [Débranchement / rebranchement avec rescan], [AMT8 ou Unitor8 mk2 présentés comme pris en charge dès aujourd’hui],
     [Nommage pour une deuxième MT4], [Pilote MIDI noyau custom],
   ),
   kind: table,

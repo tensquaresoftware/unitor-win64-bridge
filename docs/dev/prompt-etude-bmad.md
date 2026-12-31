@@ -9,7 +9,7 @@ Démarre un **projet greenfield** avec la méthode BMad pour `unitor-win64-bridg
 Parcours souhaité (adapte si `bmad-help` propose mieux, mais ne saute pas l’essentiel) :
 
 1. **Analyst / Brainstorming** — consolider ce brief en Project Brief formel ; lister les inconnues restantes (doc protocole Emagic, captures USB, licence virtualMIDI pour redistribution).
-2. **PM** — MVP réaliste et backlog post-MVP (AMT8 / Unitor8 / Unitor8 mk2, éventuelle v2 Win11 / second backend).
+2. **PM** — MVP réaliste et backlog post-MVP (AMT8 / Unitor8 mk2, éventuelle v2 Win11 / second backend). L’Unitor8 d’origine n’a pas d’USB.
 3. **Architecte** — trancher la stack C++ usermode, le plan de réimplémentation protocole (référence Linux, pas copie GPL), le backend MIDI virtuel pour **Windows 10**, le découpage `DeviceProfile`.
 4. **Découpage** en epics/stories avec revues `bmad-code-review` dans le workflow habituel.
 
@@ -37,7 +37,7 @@ Lire en priorité dans le dépôt :
 
 **Problème.** Les interfaces USB MIDI Emagic de la famille Unitor (MT4, AMT8, Unitor8, Unitor8 mk2) n’ont jamais reçu de pilote Windows 64 bits officiel (dernier paquet vendeur : Windows XP 32 bits). Sous Windows 10/11 le périphérique s’énumère en USB, mais le pilote de classe générique ne comprend pas le **mapping propriétaire des câbles MIDI Emagic** → aucun port MIDI utilisable dans les DAW.
 
-**Objectif.** Fournir un pont logiciel communautaire pour faire fonctionner au moins le **MT4** sur Windows 10/11 64 bits, avec une architecture extensible aux cousins AMT8 / Unitor8.
+**Objectif.** Fournir un pont logiciel communautaire pour faire fonctionner au moins le **MT4** sur Windows 10/11 64 bits, avec une architecture extensible aux cousins AMT8 / Unitor8 mk2.
 
 **Utilité.** Besoin exprimé depuis des années (forums Mod Wiggler, Gearspace, Cockos, etc.).
 
@@ -51,7 +51,7 @@ Lire en priorité dans le dépôt :
 | --- | --- | --- | --- | --- |
 | **MT4** | `086A` | `0003` | 2 IN / 4 OUT | **MVP V1** — matériel disponible |
 | AMT8 | `086A` | `0002` | 8×8 (attendu) | Post-MVP — validation matérielle requise |
-| Unitor8 | `086A` | `0001` | 8×8 (attendu) | Post-MVP — validation matérielle requise |
+| Unitor8 mk2 | `086A` | `0001` | 8×8 (attendu) | Post-MVP — validation matérielle requise. L’Unitor8 d’origine n’a pas d’USB. |
 
 - USB MT4 : `VID_086A&PID_0003`, alimenté par le bus.
 - Sous Linux, les trois modèles partagent `QUIRK_MIDI_EMAGIC` et `ifnum = 2` ; seuls les bitmasks `in_cables` / `out_cables` changent (`quirks-table.h`).
@@ -60,7 +60,7 @@ Lire en priorité dans le dépôt :
 | --- | --- | --- | --- |
 | MT4 | `0x8003` | `0x800f` | `2` |
 | AMT8 | `0x80ff` | `0x80ff` | `2` |
-| Unitor8 | `0x80ff` | `0x80ff` | `2` |
+| Unitor8 mk2 | `0x80ff` | `0x80ff` | `2` |
 
 ---
 
@@ -123,12 +123,12 @@ WDK + attestation signing Secure Boot + expertise noyau = disproportionné et fr
 
 - Patch / LTC / VITC / Fast Mode / AMT
 - Cascades multi-interfaces (fragile même sous ALSA)
-- Support garanti AMT8 / Unitor8 / Unitor8 mk2 sans matériel de test
+- Support garanti AMT8 / Unitor8 mk2 sans matériel de test. L’Unitor8 d’origine n’a pas d’USB.
 - Cible « Windows MIDI Services only »
 
 **Post-MVP**
 
-- Profils AMT8 / Unitor8 / Unitor8 mk2 = stories de **validation matérielle** (dépendance externe explicite)
+- Profils AMT8 / Unitor8 mk2 = stories de **validation matérielle** (dépendance externe explicite)
 - Éventuelle **v2 Win11** ou **second backend** Windows MIDI Services
 
 ---

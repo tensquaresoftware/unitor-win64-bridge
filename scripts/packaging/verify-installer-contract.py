@@ -72,10 +72,16 @@ SMOKE_REQUIRED_ITEMS: tuple[str, ...] = (
 )
 
 USER_GUIDES: tuple[Path, ...] = (
-    REPO / "docs" / "user" / "unitor-win64-bridge-win11-wms-user-guide.md",
-    REPO / "docs" / "user" / "unitor-win64-bridge-win11-wms-guide-utilisateur.md",
-    REPO / "docs" / "user" / "unitor-win64-bridge-win10-virtualmidi-user-guide.md",
-    REPO / "docs" / "user" / "unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md",
+    REPO / "docs" / "user" / "Source" / "win11-en.typ",
+    REPO / "docs" / "user" / "Source" / "win11-fr.typ",
+    REPO / "docs" / "user" / "Source" / "win10-en.typ",
+    REPO / "docs" / "user" / "Source" / "win10-fr.typ",
+)
+USER_PDFS: tuple[Path, ...] = (
+    REPO / "docs" / "user" / "PDF" / "Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf",
+    REPO / "docs" / "user" / "PDF" / "Unitor-Win64-Bridge-Win11-WMS-Guide-Utilisateur.pdf",
+    REPO / "docs" / "user" / "PDF" / "Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf",
+    REPO / "docs" / "user" / "PDF" / "Unitor-Win64-Bridge-Win10-virtualMIDI-Guide-Utilisateur.pdf",
 )
 
 
@@ -350,6 +356,8 @@ def check_prepare_release(prepare_py: Path) -> None:
         ("win11-wms", "Win11 flavor"),
         ("win10-virtualmidi", "Win10 flavor"),
         ("unitor-win64-bridge-", "lowercase asset name prefix"),
+        ("Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf", "Win11 EN PDF manual"),
+        ("Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf", "Win10 EN PDF manual"),
         ("publish-ci", "CI publish command"),
         ("SHA256SUMS", "checksums"),
         ("_local", "gitignored staging"),
@@ -434,22 +442,22 @@ def _assert_win11_companion_guide_honesty() -> None:
         fail("Win11 EN must not relaunch Bridge after Companion Restart")
     if "puis relancez le Bridge" in fr:
         fail("Win11 FR must not relaunch Bridge after Companion Restart")
-    must_contain(win11_en, "does **not** stop Companion", "Win11 EN Unregister vs Companion")
+    must_contain(win11_en, "does #strong[not] stop Companion", "Win11 EN Unregister vs Companion")
     must_contain(
         win11_fr,
-        "coupe **pas** **Start with Windows**",
+        "coupe #strong[pas] #strong[Start with Windows]",
         "Win11 FR Unregister vs Companion",
     )
     must_contain(win11_en, "treats USB as connected", "Win11 EN USB inference honesty")
     must_contain(win11_fr, "traite l’USB comme connecté", "Win11 FR USB inference honesty")
     must_contain(
         win11_en,
-        "open **Unitor Win64 Companion**",
+        "open #strong[Unitor Win64 Companion]",
         "Win11 EN reboot last-resort Companion",
     )
     must_contain(
         win11_fr,
-        "ouvrez **Unitor Win64 Companion**",
+        "ouvrez #strong[Unitor Win64 Companion]",
         "Win11 FR reboot last-resort Companion",
     )
     must_contain(win11_en, "removed Companion", "Win11 EN other-account Companion leftover")
@@ -469,7 +477,7 @@ def check_authenticode_surfaces(iss_text: str, build_text: str) -> None:
     auth_policy = REPO / "docs" / "dev" / "authenticode-and-smartscreen.md"
     auth_smoke = REPO / "docs" / "tests" / "smoke-epic4-authenticode-smartscreen-mt4.md"
     sign_public = REPO / "scripts" / "packaging" / "sign-public-artifacts.ps1"
-    require_files((user_router, *USER_GUIDES, auth_policy, auth_smoke, sign_public))
+    require_files((user_router, *USER_GUIDES, *USER_PDFS, auth_policy, auth_smoke, sign_public))
 
     win11_en = USER_GUIDES[0]
     win11_fr = USER_GUIDES[1]
@@ -488,7 +496,7 @@ def check_authenticode_surfaces(iss_text: str, build_text: str) -> None:
 
     must_contain(win11_en, "Run anyway", "Win11 EN SmartScreen mitigation")
     must_contain(win11_en, "Digital Signatures", "Win11 EN signed-check tip")
-    must_contain(win11_en, "does **not** pause", "Win11 EN plug-before-Setup")
+    must_contain(win11_en, "does #strong[not] pause", "Win11 EN plug-before-Setup")
     must_contain(win11_en, "Unitor Win64 Companion", "Win11 EN companion recovery")
     must_contain(win11_fr, "Unitor Win64 Companion", "Win11 FR companion recovery")
     must_contain(user_router, "Unitor Win64 Companion", "README companion reading order")
@@ -501,7 +509,7 @@ def check_authenticode_surfaces(iss_text: str, build_text: str) -> None:
     must_contain(win10_en, "teVirtualMIDI.dll", "Win10 EN DLL self-install")
     must_contain(win10_en, "never", "Win10 EN no-embed honesty")
     must_contain(win10_en, "Run anyway", "Win10 EN SmartScreen mitigation")
-    must_contain(win10_en, "does **not** pause", "Win10 EN plug-before-Setup")
+    must_contain(win10_en, "does #strong[not] pause", "Win10 EN plug-before-Setup")
     must_contain(win10_en, "Digital Signatures", "Win10 EN signed-check tip")
     must_contain(win10_fr, "teVirtualMIDI.dll", "Win10 FR DLL self-install")
     must_contain(win10_fr, "Exécuter quand même", "Win10 FR SmartScreen mitigation")

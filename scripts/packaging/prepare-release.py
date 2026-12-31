@@ -153,20 +153,24 @@ def create_docs_archive(paths: ReleasePaths, *, force: bool) -> None:
         print(f"Docs archive already exists: {archive.name} (use --force to overwrite)")
         return
 
+    pdf_dir = PROJECT_ROOT / "docs" / "user" / "PDF"
     manuals: tuple[tuple[str, Path], ...] = (
         ("README.md", PROJECT_ROOT / "docs" / "user" / "README.md"),
-        ("unitor-win64-bridge-win11-wms-user-guide.md", PROJECT_ROOT / "docs" / "user" / "unitor-win64-bridge-win11-wms-user-guide.md"),
         (
-            "unitor-win64-bridge-win11-wms-guide-utilisateur.md",
-            PROJECT_ROOT / "docs" / "user" / "unitor-win64-bridge-win11-wms-guide-utilisateur.md",
+            "PDF/Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf",
+            pdf_dir / "Unitor-Win64-Bridge-Win11-WMS-User-Guide.pdf",
         ),
         (
-            "unitor-win64-bridge-win10-virtualmidi-user-guide.md",
-            PROJECT_ROOT / "docs" / "user" / "unitor-win64-bridge-win10-virtualmidi-user-guide.md",
+            "PDF/Unitor-Win64-Bridge-Win11-WMS-Guide-Utilisateur.pdf",
+            pdf_dir / "Unitor-Win64-Bridge-Win11-WMS-Guide-Utilisateur.pdf",
         ),
         (
-            "unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md",
-            PROJECT_ROOT / "docs" / "user" / "unitor-win64-bridge-win10-virtualmidi-guide-utilisateur.md",
+            "PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf",
+            pdf_dir / "Unitor-Win64-Bridge-Win10-virtualMIDI-User-Guide.pdf",
+        ),
+        (
+            "PDF/Unitor-Win64-Bridge-Win10-virtualMIDI-Guide-Utilisateur.pdf",
+            pdf_dir / "Unitor-Win64-Bridge-Win10-virtualMIDI-Guide-Utilisateur.pdf",
         ),
         (
             "license-and-backends.md",

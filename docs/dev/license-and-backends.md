@@ -40,7 +40,7 @@ https://www.tobias-erichsen.de/software/virtualmidi/virtualmidi-sdk.html
 
 ### Windows MIDI Services
 
-Microsoft’s Windows MIDI Services path is the **Win11 community comfort** backend. Fail closed when the transport is unavailable — never present empty port lists as success. Musician docs: [`docs/user/unitor-win64-bridge-win11-wms-user-guide.md`](../user/unitor-win64-bridge-win11-wms-user-guide.md).
+Microsoft’s Windows MIDI Services path is the **Win11 community comfort** backend. Fail closed when the transport is unavailable — never present empty port lists as success. Musician docs: [`docs/user/README.md`](../user/README.md).
 
 ## Integration proof (not a fork base)
 

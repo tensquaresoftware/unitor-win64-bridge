@@ -17,7 +17,7 @@ Ce projet a une vraie utilité communautaire : de nombreux utilisateurs de la fa
 - **Fabricant (VID)** : Emagic — `086A` (hexadécimal)
 - **Produit (PID) MT4** : `0003`
 - Combinaison USB : `VID_086A&PID_0003`
-- Produits apparentés (même famille de protocole, PID différent) : Unitor8 (`0001`), AMT8 (`0002`)
+- Produits apparentés (même famille de protocole, PID différent) : Unitor8 mk2 (`0001`), AMT8 (`0002`). L’Unitor8 d’origine n’a pas d’USB.
 - Le MT4 propose 2 entrées / 4 sorties MIDI physiques (32 canaux d'entrée / 64 canaux de sortie via multiplexage MIDI).
 - Le périphérique est alimenté directement par l'USB (pas d'alimentation externe).
 
@@ -100,7 +100,7 @@ Le MVP scope initial cible uniquement le MT4 (que je possède). L'AMT8 fait part
 | ------- | ------ | ----------- | ------------ | ----------------------- |
 | MT4     | `0003` | `0x8003`    | `0x800f`     | `2`                     |
 | AMT8    | `0002` | `0x80ff`    | `0x80ff`     | `2`                     |
-| Unitor8 | `0001` | `0x80ff`    | `0x80ff`     | `2`                     |
+| Unitor8 mk2 | `0001` | `0x80ff`    | `0x80ff`     | `2`                     |
 
 La cohérence du numéro d'interface (`ifnum = 2`) entre les trois modèles est un bon indicateur structurel : cela suggère que le protocole de transport USB sous-jacent est identique, et que seule la topologie logique des câbles MIDI (nombre de ports IN/OUT exposés) diffère selon le modèle.
 
@@ -118,4 +118,4 @@ Quid de la Unitor8 mk2 ? Possibilité de rendre mon driver compatible avec ce mo
 À intégrer dans la phase PM / définition du MVP :
 
 - **V1 (MVP)** : MT4 uniquement, architecture pensée dès le départ pour être multi-device (`DeviceProfile` par PID), mais un seul profil réellement implémenté et testé.
-- **V1.x (post-MVP, backlog)** : ajout du profil AMT8 (et éventuellement Unitor8), conditionné à l'accès à du matériel de test réel — à formuler comme story avec dépendance externe explicite ("nécessite accès matériel AMT8"), plutôt que comme simple tâche de développement classique.
+- **V1.x (post-MVP, backlog)** : ajout du profil AMT8 (et éventuellement Unitor8 mk2), conditionné à l'accès à du matériel de test réel — à formuler comme story avec dépendance externe explicite ("nécessite accès matériel AMT8"), plutôt que comme simple tâche de développement classique. L’Unitor8 d’origine n’a pas d’USB.
